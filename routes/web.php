@@ -9,10 +9,18 @@ use App\Http\Controllers\Klien\CariPsikologController;
 use App\Http\Controllers\Klien\RiwayatKonselingController;
 Use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 Use App\Http\Controllers\Psikolog\DashboardController as PsikologDashboardController;
+use App\Models\Psikolog;
 
 Route::get('/', function () {
-    return view('landing');
-});
+    $psikologs = Psikolog::with('user')
+        ->whereHas('user', function ($query) {
+            $query->where('is_aktif', true);
+        })
+        ->orderBy('psikolog_id')
+        ->get();
+
+    return view('landing', compact('psikologs'));
+})->name('landing');
 
 Route::middleware('guest')->group(function () {
     Route::get('/login', [LoginController::class, 'showLogin'])->name('login');
