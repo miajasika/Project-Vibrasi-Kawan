@@ -9,6 +9,7 @@ use App\Http\Controllers\Klien\CariPsikologController;
 use App\Http\Controllers\Klien\RiwayatKonselingController;
 Use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 Use App\Http\Controllers\Psikolog\DashboardController as PsikologDashboardController;
+use App\Http\Controllers\Admin\KlienController;
 
 Route::get('/', function () {
     return view('landing');
@@ -36,6 +37,8 @@ Route::middleware(['auth', 'role:klien'])->group(function () {
 
 Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::get('/admin/dashboard', [AdminDashboardController::class, 'index'])->name('admin.dashboard');
+    Route::get('/admin/klien', [KlienController::class, 'index'])->name('admin.klien.index');
+Route::patch('/admin/klien/{klien}/toggle-aktif', [KlienController::class, 'toggleAktif'])->name('admin.klien.toggle-aktif');
 });
 
 Route::middleware(['auth', 'role:psikolog'])->group(function () {
