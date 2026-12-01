@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('kategori_masalah', function (Blueprint $table) {
             $table->id('kategori_id');
-            $table->string('nama');
+            $table->string('nama')->unique('uq_kategori_masalah_nama');
             $table->boolean('is_aktif')->default(true);
             $table->timestamp('created_at')->nullable()->useCurrent();
             $table->timestamp('updated_at')->nullable()->useCurrent()->useCurrentOnUpdate();
