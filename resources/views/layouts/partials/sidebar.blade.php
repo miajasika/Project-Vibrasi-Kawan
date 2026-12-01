@@ -1,9 +1,9 @@
 @php
     $role = auth()->user()->role->nama ?? 'klien';
     $menuKlien = [
-        ['route' => 'klien.dashboard', 'label' => 'Dashboard', 'icon' => 'bi-grid'],
-        ['route' => 'klien.cari-psikolog.index', 'label' => 'Cari Psikolog', 'icon' => 'bi-search'],
-        ['route' => 'klien.riwayat-konseling.index', 'label' => 'Riwayat Konseling', 'icon' => 'bi-clock-history'],
+        ['route' => 'klien.dashboard', 'url' => route('klien.dashboard'), 'label' => 'Dashboard', 'icon' => 'bi-grid'],
+        ['route' => 'klien.cari-psikolog.index', 'url' => route('klien.cari-psikolog.index'), 'label' => 'Cari Psikolog', 'icon' => 'bi-search'],
+        ['route' => 'klien.riwayat-konseling.index', 'url' => route('klien.riwayat-konseling.index'), 'label' => 'Riwayat Konseling', 'icon' => 'bi-clock-history'],
     ];
     $menuPsikolog = [
         ['route' => 'psikolog.dashboard', 'url' => route('psikolog.dashboard'), 'label' => 'Dashboard', 'icon' => 'bi-grid'],
@@ -33,18 +33,26 @@
                 @if ($role === 'klien')
                     @foreach ($menuKlien as $item)
                         <li class="nav-item">
-                            <a href="{{ $item['url'] }}" class="nav-link {{ $item['route'] && request()->routeIs($item['route']) ? 'active' : ''}}">
+                            <a href="{{ $item['url'] }}" class="nav-link {{ $item['route'] && request()->routeIs($item['route']) ? 'active' : '' }}">
+                                <i class="nav-icon bi {{ $item['icon'] }}"></i><p>{{ $item['label'] }}</p>
+                            </a>
+                        </li>
+                    @endforeach
+                @elseif ($role === 'psikolog')
+                    @foreach ($menuPsikolog as $item)
+                        <li class="nav-item">
+                            <a href="{{ $item['url'] }}" class="nav-link {{ $item['route'] && request()->routeIs($item['route']) ? 'active' : '' }}">
                                 <i class="nav-icon bi {{ $item['icon'] }}"></i><p>{{ $item['label'] }}</p>
                             </a>
                         </li>
                     @endforeach
                 @else
                     @foreach ($menuAdmin as $item)
-                    <li class="nav-item">
+                        <li class="nav-item">
                             <a href="{{ $item['url'] }}" class="nav-link {{ $item['route'] && request()->routeIs($item['route']) ? 'active' : '' }}">
                                 <i class="nav-icon bi {{ $item['icon'] }}"></i><p>{{ $item['label'] }}</p>
                             </a>
-                    </li>
+                        </li>
                     @endforeach
                 @endif
             </ul>
@@ -57,4 +65,3 @@
         </form>
     </div>
 </aside>
-

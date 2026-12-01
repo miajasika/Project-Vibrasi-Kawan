@@ -5,14 +5,14 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
-
-class Pembayaran extends Model{
+class Pembayaran extends Model
+{
     use HasFactory;
 
     public const STATUS_BELUM_DIBAYAR = 'belum_dibayar';
     public const STATUS_MENUNGGU_VERIFIKASI = 'menunggu_verifikasi';
     public const STATUS_LUNAS = 'lunas';
-    public const STATUS_DITOLAK = 'ditolak' ;
+    public const STATUS_DITOLAK = 'ditolak';
 
     protected $table = 'pembayaran';
     protected $primaryKey = 'pembayaran_id';
