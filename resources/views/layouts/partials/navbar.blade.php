@@ -8,7 +8,7 @@
             <a class="vk-icon-button" href="#" aria-label="Bantuan"><i class="bi bi-question-circle"></i></a>
             <div class="vk-user-chip">
                 <span class="vk-avatar vk-avatar-small"><i class="bi bi-person"></i></span>
-                <span><strong>{{ auth()->user()->name ?? 'Pengguna' }}</strong><small>{{ ucfirst(auth()->user()->role ?? 'Akun') }}</small></span>
+                <span><strong>{{ auth()->user()->name ?? 'Pengguna' }}</strong><small>{{ ucfirst(auth()->user()->role->nama ?? 'Akun') }}</small></span>
             </div>
             <form method="POST" action="{{ route('logout') }}" class="m-0">
                 @csrf

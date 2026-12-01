@@ -1,5 +1,5 @@
 @php
-    $role = auth()->user()->role ?? 'klien';
+    $role = auth()->user()->role->nama ?? 'klien';
     $menuKlien = [
         ['route' => 'klien.dashboard', 'label' => 'Dashboard', 'icon' => 'bi-grid'],
         ['route' => 'klien.cari-psikolog.index', 'label' => 'Cari Psikolog', 'icon' => 'bi-search'],

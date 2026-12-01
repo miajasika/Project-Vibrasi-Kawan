@@ -28,7 +28,7 @@ class LoginController extends Controller
         }
         $request->session()->regenerate();
 
-        return match (Auth::user()->role) {
+        return match (Auth::user()->role->nama) {
             User::ROLE_ADMIN    => redirect()->intended(route('admin.dashboard')),
             User::ROLE_PSIKOLOG => redirect()->intended(route('psikolog.dashboard')),
             default    => redirect()->intended(route('klien.dashboard')),

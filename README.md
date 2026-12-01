@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/VIBRASI KAWAN LOGO.png" width="250" alt="Logo Vibrasi Kawan">
+  <img src="assets/LOGO.png" width="250" alt="Logo Vibrasi Kawan">
   <br>
   <h1 align="center"><font color="#D8656F">VIBRASI KAWAN</font></h1>
 </p>

@@ -20,16 +20,21 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
+        $this->call(RoleSeeder::class);
+        $roles = \App\Models\Role::pluck('role_id', 'nama');
+
         $adminUser = User::create([
             'name' => 'Admin Vibrasi', 'email' => 'admin@vibrasikawan.test',
-            'password' => Hash::make('admin123'), 'role' => 'admin',
+            'password' => Hash::make('admin123'),
+            'role_id' => $roles['admin'],
             'no_hp' => '081203450123', 'is_aktif' => true,
         ]);
         Admin::create(['user_id' => $adminUser->user_id]);
 
         $psikologUser = User::create([
             'name' => 'Psikolog tes', 'email' => 'psikolog@vibrasikawan.test',
-            'password' => Hash::make('PsikologTes'), 'role' => 'psikolog',
+            'password' => Hash::make('PsikologTes'),
+            'role_id' => $roles['psikolog'],
             'no_hp' => '081304560123', 'is_aktif' => true,
         ]);
 
@@ -41,14 +46,16 @@ class DatabaseSeeder extends Seeder
         ]);
         $klienUser = User::create([
             'name' => 'Klien tes', 'email' => 'klien@vibrasikawan.test',
-            'password' => Hash::make('KlienTes'), 'role' => 'klien',
+            'password' => Hash::make('KlienTes'),
+            'role_id' => $roles['klien'],
             'no_hp' => '081405670123', 'is_aktif' => true,
         ]);
         $klien = Klien::create(['user_id' => $klienUser->user_id]);
 
         $klien2User = User::create([
             'name' => 'Klien 2', 'email' => 'klien2@vibrasikawan.test',
-            'password' => Hash::make('passklien2'), 'role' => 'klien',
+            'password' => Hash::make('passklien2'),
+            'role_id' => $roles['klien'],
             'no_hp' => '081506780123', 'is_aktif' => true,
         ]);
         Klien::create(['user_id' => $klien2User->user_id]);

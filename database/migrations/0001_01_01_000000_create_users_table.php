@@ -16,8 +16,7 @@ return new class extends Migration
             $table->string('name');
             $table->string('email')->unique();
             $table->string('password');
-            $table->enum('role', ['admin', 'psikolog', 'klien']);
-            $table->string('no_hp', 20)->nullable();
+            $table->foreignId('role_id')->constrained('roles', 'role_id')->restrictOnDelete();            $table->string('no_hp', 20)->nullable();
             $table->boolean('is_aktif')->default(true);
             $table->timestamp('created_at')->nullable()->useCurrent();
             $table->timestamp('updated_at')->nullable()->useCurrent()->useCurrentOnUpdate();
