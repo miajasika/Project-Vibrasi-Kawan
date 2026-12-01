@@ -16,7 +16,7 @@ class CheckRole
      */
     public function handle(Request $request, Closure $next, string ...$roles): Response
     {
-        if (Auth::check() && in_array(Auth::user()->role, $roles)) {
+        if (Auth::check() && in_array(Auth::user()->role->nama, $roles)) {
               return $next($request);
         }
 

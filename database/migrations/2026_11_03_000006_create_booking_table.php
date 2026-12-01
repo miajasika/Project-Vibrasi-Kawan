@@ -22,6 +22,9 @@ return new class extends Migration
             $table->enum('status', ['menunggu_verifikasi', 'diterima', 'selesai', 'ditolak'])
             ->default('menunggu_verifikasi');
             $table->text('alasan_penolakan')->nullable();
+            $table->unsignedSmallInteger('durasi_menit')->nullable();
+            $table->timestamp('diproses_at')->nullable();
+            $table->timestamp('selesai_at')->nullable();
             $table->timestamp('created_at')->nullable()->useCurrent();
             $table->timestamp('updated_at')->nullable()->useCurrent()->useCurrentOnUpdate();
             $table->unique('jadwal_id', 'uq_booking_jadwal');

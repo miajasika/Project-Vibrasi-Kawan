@@ -8,6 +8,7 @@ use App\Models\User;
 use App\Models\Klien;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\DB;
+use App\Models\Role;
 
 class RegisterController extends Controller {
     public function register(RegisterRequest $request){
@@ -20,7 +21,7 @@ class RegisterController extends Controller {
             'email' => $validated['email'],
             'no_hp' => $validated['no_hp'],
             'password' => Hash::make($validated['password']),
-            'role' => User::ROLE_KLIEN,
+            'role_id' => Role::where('nama', User::ROLE_KLIEN)->value('role_id'),
             'is_aktif' => true,
         ]);
 

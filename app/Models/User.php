@@ -19,12 +19,22 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
-        'role',
+        'role_id',
         'no_hp',
         'is_aktif',
     ];
     protected $hidden = ['password',];
     protected $casts = ['is_aktif' => 'boolean'];
+
+    public function role()
+    {
+        return $this->belongsTo(Role::class, 'role_id', 'role_id');
+    }
+
+    public function hasRole(string ...$roles): bool
+    {
+        return in_array($this->role->nama, $roles, true);
+    }
 
     function psikolog() {
         return $this->hasOne(Psikolog::class, 'user_id', 'user_id');

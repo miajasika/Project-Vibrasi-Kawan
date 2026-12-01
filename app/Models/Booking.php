@@ -27,6 +27,9 @@ class Booking extends Model {
         'catatan_klien',
         'status',
         'alasan_penolakan',
+        'durasi_menit',
+        'diproses_at',
+        'selesai_at',
     ];
 
     function klien(){

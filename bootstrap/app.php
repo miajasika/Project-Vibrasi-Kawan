@@ -20,7 +20,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->redirectGuestsTo(fn (Request $request) => route('login'));
 
         $middleware->redirectUsersTo(function (Request $request) {
-            return match ($request->user()->role) {
+            return match ($request->user()->role->nama) {
                  User::ROLE_ADMIN       => route('admin.dashboard'),
                  User::ROLE_PSIKOLOG    => route('psikolog.dashboard'),
                  default => route('klien.dashboard'),
