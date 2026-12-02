@@ -17,10 +17,14 @@ class KlienController extends Controller
         $kliens = Klien::with('user')
             ->withCount('booking')
             ->when($search, function ($query, $search) {
-                $query->whereHas('user', function ($q) use ($search) {
-                    $q->where('name', 'ilike', "%{$search}%")
-                      ->orWhere('email', 'ilike', "%{$search}%")
-                      ->orWhere('no_hp', 'ilike', "%{$search}%");
+                $keyword = '%' . mb_strtolower($search) . '%';
+
+                $query->whereHas('user', function ($q) use ($keyword) {
+                    $q->where(function ($sub) use ($keyword) {
+                        $sub->whereRaw('LOWER(name) LIKE ?', [$keyword])
+                            ->orWhereRaw('LOWER(email) LIKE ?', [$keyword])
+                            ->orWhereRaw('LOWER(no_hp) LIKE ?', [$keyword]);
+                    });
                 });
             })
             ->when($status !== null && $status !== '', function ($query) use ($status) {
@@ -52,5 +56,3 @@ class KlienController extends Controller
         return back()->with('success', "Akun klien {$user->name} berhasil {$label}.");
     }
 }
-
-

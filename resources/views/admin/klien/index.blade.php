@@ -77,7 +77,7 @@
                             </td>
                             <td class="text-end pe-4">
                                 <form action="{{ route('admin.klien.toggle-aktif', $klien) }}" method="POST"
-                                      onsubmit="return confirm('Ubah status aktif akun klien {{ $klien->user->name ?? '' }}?')">
+                                      onsubmit="return confirm(@js('Ubah status aktif akun klien ' . ($klien->user->name ?? '') . '?'))">
                                     @csrf
                                     @method('PATCH')
                                     @if ($klien->user?->is_aktif)
@@ -104,7 +104,7 @@
         </div>
         @if ($kliens->hasPages())
             <div class="card-footer bg-white border-0 py-3 px-4">
-                {{ $kliens->links() }}
+                {{ $kliens->links('pagination::bootstrap-5') }}
             </div>
         @endif
     </div>
