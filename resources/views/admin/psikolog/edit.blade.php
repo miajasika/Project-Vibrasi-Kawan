@@ -84,10 +84,11 @@
 
                     <div class="col-md-6 d-flex align-items-center">
                         <div class="form-check form-switch mt-3">
+                            <input type="hidden" name="is_aktif" value="0">
                             <input class="form-check-input" type="checkbox" role="switch" id="is_aktif"
                                    name="is_aktif" value="1"
                                    {{ old('is_aktif', $psikolog->user->is_aktif) ? 'checked' : '' }}>
-                            <label class="form-check-label fw-semibold" for="is_aktif">Akun Psikolog Aktif</label>
+                           <label class="form-check-label fw-semibold" for="is_aktif">Akun Psikolog Aktif</label>
                         </div>
                     </div>
 

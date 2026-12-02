@@ -15,7 +15,6 @@ use Illuminate\Support\Facades\Storage;
 
 class PsikologController extends Controller
 {
-
     public function index(Request $request)
     {
         $search = $request->query('search');
@@ -23,12 +22,16 @@ class PsikologController extends Controller
 
         $psikologs = Psikolog::with('user')
             ->when($search, function ($query, $search) {
-                $query->where('no_sipp', 'ilike', "%{$search}%")
-                    ->orWhere('spesialisasi', 'ilike', "%{$search}%")
-                    ->orWhereHas('user', function ($q) use ($search) {
-                        $q->where('name', 'ilike', "%{$search}%")
-                          ->orWhere('email', 'ilike', "%{$search}%");
-                    });
+                $keyword = '%' . mb_strtolower($search) . '%';
+
+                $query->where(function ($q) use ($keyword) {
+                    $q->whereRaw('LOWER(no_sipp) LIKE ?', [$keyword])
+                        ->orWhereRaw('LOWER(spesialisasi) LIKE ?', [$keyword])
+                        ->orWhereHas('user', function ($uq) use ($keyword) {
+                            $uq->whereRaw('LOWER(name) LIKE ?', [$keyword])
+                                ->orWhereRaw('LOWER(email) LIKE ?', [$keyword]);
+                        });
+                });
             })
             ->when($status !== null && $status !== '', function ($query) use ($status) {
                 $query->whereHas('user', function ($q) use ($status) {
@@ -59,7 +62,7 @@ class PsikologController extends Controller
                 'no_hp'    => $data['no_hp'] ?? null,
                 'password' => Hash::make($data['password']),
                 'role_id'  => $roleId,
-                'is_aktif' => $request->boolean('is_aktif', true),
+                'is_aktif' => $request->boolean('is_aktif'),
             ]);
 
             $fotoPath = null;
