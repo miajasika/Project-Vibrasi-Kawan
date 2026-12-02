@@ -28,7 +28,5 @@ class KategoriMasalahSeeder extends Seeder
         foreach ($kategori as $nama) {
             KategoriMasalah::firstOrCreate(['nama' => $nama], ['is_aktif' => true]);
         }
-
-        $this->call(KategoriMasalahSeeder::class);
     }
 }
