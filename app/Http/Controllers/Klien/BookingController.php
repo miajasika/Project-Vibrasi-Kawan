@@ -6,17 +6,16 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\Booking;
 use App\Models\JadwalPraktik;
-use App\Models\Pembayaran;
+use App\Http\Requests\BookingRequest;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Database\QueryException;
+use Illuminate\Validation\ValidationException;
 class BookingController extends Controller
 {
-    public function store(Request $request)
+    public function store(BookingRequest $request)
     {
-        $request->validate([
-            'jadwal_id' => ['required', 'exists:jadwal_praktik,jadwal_id']
-        ]);
+        $request->validated();
 
         $klien = Auth::user()->klien;
 
@@ -26,25 +25,31 @@ class BookingController extends Controller
                     ->lockForUpdate()
                     ->firstOrFail();
 
-                if (! JadwalPraktik::tersedia()->where('jadwal_id', $jadwal->jadwal_id)->exists()) {
-                abort(409, 'Slot jadwal yang dipilih sudah tidak tersedia.');
+                $masihTersedia = JadwalPraktik::tersedia()
+                    ->where('jadwal_id', $jadwal->jadwal_id)
+                    ->exists();
+
+                if (! $masihTersedia) {
+                    throw ValidationException::withMessages([
+                        'jadwal_id' => 'Slot yang dipilih sudah tidak tersedia. Silakan pilih slot lain.',
+                    ]);
                 }
 
-                $booking = Booking::create([
+
+                Booking::create([
                     'klien_id' => $klien->klien_id,
                     'jadwal_id' => $jadwal->jadwal_id,
+                    'mode' => $request->mode,
+                    'lokasi' => $request->mode === 'offline' ? $request->lokasi : null,
+                    'catatan_klien' => $request->catatan_klien,
                     'status' => 'menunggu',
-                ]);
-
-                Pembayaran::create([
-                    'booking_id' => $booking->booking_id,
-                    'status' => 'belum_bayar',
                 ]);
 
                 $jadwal->update(['status' => 'terbooking']);
             });
         } catch (QueryException $e) {
-            return back()->withErrors(['error' => 'Slot baru saja telah dipesan oleh klien lain. Silakan pilih slot yang berbeda.']);
+            return back()->withInput()->withErrors([
+                'jadwal_id' => 'Slot baru saja telah dipesan oleh klien lain. Silakan pilih slot yang berbeda.']);
         }
 
         return redirect()
