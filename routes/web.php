@@ -10,6 +10,8 @@ use App\Http\Controllers\Klien\RiwayatKonselingController;
 Use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 Use App\Http\Controllers\Psikolog\DashboardController as PsikologDashboardController;
 use App\Http\Controllers\Psikolog\PenyelesaianSesiController;
+use App\Http\Controllers\Klien\PembayaranController as KlienPembayaranController;
+use App\Http\Controllers\Psikolog\PembayaranController as PsikologPembayaranController;
 
 Route::get('/', function () {
     return view('landing');
@@ -33,14 +35,21 @@ Route::middleware(['auth', 'role:klien'])->group(function () {
     Route::get('/klien/cari-psikolog/{psikolog}', [CariPsikologController::class, 'show'])->name('klien.cari-psikolog.show');
     Route::post('/klien/booking', [BookingController::class, 'store'])->name('klien.booking.store');
     Route::get('/klien/riwayat-konseling', [RiwayatKonselingController::class, 'index'])->name('klien.riwayat-konseling.index');
+    Route::get('/klien/pembayaran', [KlienPembayaranController::class, 'index'])->name('klien.pembayaran.index');
+    Route::get('/klien/pembayaran/{pembayaran}', [KlienPembayaranController::class, 'show'])->name('klien.pembayaran.show');
+    Route::post('/klien/pembayaran/{pembayaran}/upload-bukti', [KlienPembayaranController::class, 'uploadBukti'])->name('klien.pembayaran.upload-bukti');
 });
 
 Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::get('/admin/dashboard', [AdminDashboardController::class, 'index'])->name('admin.dashboard');
+    Route::get('/psikolog/pembayaran', [PsikologPembayaranController::class, 'index'])->name('psikolog.pembayaran.index');
+    Route::get('/psikolog/pembayaran/{pembayaran}', [PsikologPembayaranController::class, 'show'])->name('psikolog.pembayaran.show');
+    Route::patch('/psikolog/pembayaran/{pembayaran}/verifikasi', [PsikologPembayaranController::class, 'verifikasi'])->name('psikolog.pembayaran.verifikasi');
 });
 Route::middleware(['auth', 'role:psikolog'])->group(function () {
     Route::get('/psikolog/dashboard', [PsikologDashboardController::class, 'index'])->name('psikolog.dashboard');
     Route::get('/psikolog/booking/{booking}/selesai', [PenyelesaianSesiController::class, 'create'])->name('psikolog.sesi.selesai.create');
     Route::post('/psikolog/booking/{booking}/selesai', [PenyelesaianSesiController::class, 'store'])->name('psikolog.sesi.selesai.store');
+
 });
 
