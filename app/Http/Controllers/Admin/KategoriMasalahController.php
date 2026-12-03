@@ -42,13 +42,13 @@ class KategoriMasalahController extends Controller
         return redirect() ->route('admin.kategori-masalah.index')->with('success', 'Kategori masalah berhasil diperbarui');
     }
 
-    public function toggle(KategoriMasalah $kategori): RedirectResponse{
+    public function toggle(KategoriMasalah $kategori): RedirectResponse {
         $kategori->update(['is_aktif'=> ! $kategori->is_aktif]);
         $status = $kategori->is_aktif ? 'diaktifkan' : 'dinonaktifkan';
-        return back()->with('success', "Kategori\"{$kategori->nama}\" berhasil {$status}");
+        return back()->with('success', "Kategori \"{$kategori->nama}\" berhasil {$status}.");
     }
 
-    public function destroy(KategoriMasalah $kategori):RedirectResponse{
+    public function destroy(KategoriMasalah $kategori):RedirectResponse {
         $dipakai = $kategori->rekamKlinis()->count();
         if($dipakai > 0) {
             return back()->with('error', $this->pesanTerpakai($kategori, $dipakai));
