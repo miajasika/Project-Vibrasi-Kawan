@@ -26,6 +26,7 @@
                     @endforeach
                 @elseif ($role === 'psikolog')
                     <li class="nav-item"><a href="{{ route('psikolog.dashboard') }}" class="nav-link {{ request()->routeIs('psikolog.dashboard') ? 'active' : '' }}"><i class="nav-icon bi bi-grid"></i><p>Dashboard</p></a></li>
+                    <li class="nav-item"><a href="{{ route('psikolog.jadwal.index') }}" class="nav-link {{ request()->routeIs('psikolog.jadwal.*') ? 'active' : '' }}"><i class="nav-icon bi bi-calendar-plus"></i><p>Atur Jadwal</p></a></li>
                 @else
                     <li class="nav-item"><a href="{{ route('admin.dashboard') }}" class="nav-link {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}"><i class="nav-icon bi bi-grid"></i><p>Dashboard</p></a></li>
                 @endif
