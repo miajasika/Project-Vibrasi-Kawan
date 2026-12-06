@@ -3,7 +3,6 @@
 namespace App\Http\Controllers\Klien;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
 use App\Models\Booking;
 use App\Models\JadwalPraktik;
 use App\Http\Requests\BookingRequest;
@@ -37,12 +36,12 @@ class BookingController extends Controller
 
 
                 Booking::create([
-                    'klien_id' => $klien->klien_id,
-                    'jadwal_id' => $jadwal->jadwal_id,
-                    'mode' => $request->mode,
-                    'lokasi' => $request->mode === 'offline' ? $request->lokasi : null,
+                    'klien_id'      => $klien->klien_id,
+                    'jadwal_id'     => $jadwal->jadwal_id,
+                    'mode'          => $request->mode,
+                    'lokasi'        => $request->mode === 'offline' ? $request->lokasi : null,
                     'catatan_klien' => $request->catatan_klien,
-                    'status' => 'menunggu',
+                    'status'        => Booking::STATUS_MENUNGGU_VERIFIKASI,
                 ]);
 
                 $jadwal->update(['status' => 'terbooking']);
@@ -53,7 +52,7 @@ class BookingController extends Controller
         }
 
         return redirect()
-            ->route('klien.riwayat.index')
+            ->route('klien.dashboard')
             ->with('success', 'Booking terkirim! Menunggu konfirmasi dari psikolog.');
     }
 }
