@@ -44,3 +44,13 @@ Route::middleware(['auth', 'role:psikolog'])->group(function () {
     Route::post('/psikolog/booking/{booking}/selesai', [PenyelesaianSesiController::class, 'store'])->name('psikolog.sesi.selesai.store');
 });
 
+Route::middleware(['auth', 'role:admin'])
+->prefix('admin')
+->name('admin.')
+->group(function() {
+    Route::resource('kategori-masalah', \App\Http\Controllers\Admin\KategoriMasalahController::class)
+    ->parameters(['kategori-masalah'=> 'kategori'])
+    ->except(['create', 'show']);
+    Route::patch('kategori-masalah/{kategori}/toggle', [\App\Http\Controllers\Admin\KategoriMasalahController::class, 'toggle'])
+    ->name('kategori-masalah.toggle');
+});
