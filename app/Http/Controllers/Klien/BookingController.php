@@ -12,6 +12,8 @@ use Illuminate\Database\QueryException;
 use Illuminate\Validation\ValidationException;
 class BookingController extends Controller
 {
+    private const LOKASI_KAMPUS = 'Inkubator Bisnis Universitas Airlangga';
+
     public function store(BookingRequest $request)
     {
         $request->validated();
@@ -34,12 +36,16 @@ class BookingController extends Controller
                     ]);
                 }
 
+                $lokasi = null;
+                if ($request->mode === 'offline') {
+                    $lokasi = $jadwal->tanggal->isWeekend() ? $request->lokasi : self::LOKASI_KAMPUS;
+                }
 
                 Booking::create([
                     'klien_id'      => $klien->klien_id,
                     'jadwal_id'     => $jadwal->jadwal_id,
                     'mode'          => $request->mode,
-                    'lokasi'        => $request->mode === 'offline' ? $request->lokasi : null,
+                    'lokasi'        => $lokasi,
                     'catatan_klien' => $request->catatan_klien,
                     'status'        => Booking::STATUS_MENUNGGU_VERIFIKASI,
                 ]);
