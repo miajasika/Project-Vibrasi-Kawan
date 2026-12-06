@@ -42,14 +42,24 @@ Route::middleware(['auth', 'role:klien'])->group(function () {
 
 Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::get('/admin/dashboard', [AdminDashboardController::class, 'index'])->name('admin.dashboard');
-    Route::get('/psikolog/pembayaran', [PsikologPembayaranController::class, 'index'])->name('psikolog.pembayaran.index');
-    Route::get('/psikolog/pembayaran/{pembayaran}', [PsikologPembayaranController::class, 'show'])->name('psikolog.pembayaran.show');
-    Route::patch('/psikolog/pembayaran/{pembayaran}/verifikasi', [PsikologPembayaranController::class, 'verifikasi'])->name('psikolog.pembayaran.verifikasi');
 });
+
 Route::middleware(['auth', 'role:psikolog'])->group(function () {
     Route::get('/psikolog/dashboard', [PsikologDashboardController::class, 'index'])->name('psikolog.dashboard');
     Route::get('/psikolog/booking/{booking}/selesai', [PenyelesaianSesiController::class, 'create'])->name('psikolog.sesi.selesai.create');
     Route::post('/psikolog/booking/{booking}/selesai', [PenyelesaianSesiController::class, 'store'])->name('psikolog.sesi.selesai.store');
-
+    Route::get('/psikolog/pembayaran', [PsikologPembayaranController::class, 'index'])->name('psikolog.pembayaran.index');
+    Route::get('/psikolog/pembayaran/{pembayaran}', [PsikologPembayaranController::class, 'show'])->name('psikolog.pembayaran.show');
+    Route::patch('/psikolog/pembayaran/{pembayaran}/verifikasi', [PsikologPembayaranController::class, 'verifikasi'])->name('psikolog.pembayaran.verifikasi');
 });
 
+Route::middleware(['auth', 'role:admin'])
+->prefix('admin')
+->name('admin.')
+->group(function() {
+    Route::resource('kategori-masalah', \App\Http\Controllers\Admin\KategoriMasalahController::class)
+    ->parameters(['kategori-masalah'=> 'kategori'])
+    ->except(['create', 'show']);
+    Route::patch('kategori-masalah/{kategori}/toggle', [\App\Http\Controllers\Admin\KategoriMasalahController::class, 'toggle'])
+    ->name('kategori-masalah.toggle');
+});
