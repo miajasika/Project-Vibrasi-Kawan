@@ -18,14 +18,23 @@
 </div>
 <section class="vk-panel"><div class="vk-panel-heading"><div><h2>Permintaan Konseling Baru</h2><p>Permintaan yang menunggu verifikasi</p></div><span class="vk-count-pill">{{ isset($permintaanBaru) ? $permintaanBaru->count() : 0 }} Permintaan</span></div>
     @forelse($permintaanBaru ?? [] as $booking)
-        <div class="vk-history-row"><span class="vk-avatar"><i class="bi bi-person"></i></span><div><strong>{{ $booking->klien?->user?->name ?? 'Klien' }}</strong><small>{{ $booking->jadwalPraktik?->tanggal ?? '-' }} · {{ $booking->jadwalPraktik?->jam_mulai ?? '-' }}</small></div><span class="vk-status-wait">Menunggu verifikasi</span></div>
+        <div class="vk-history-row"><span class="vk-avatar"><i class="bi bi-person"></i></span><div><strong>{{ $booking->klien?->user?->name ?? 'Klien' }}</strong>
+            <small>{{ $booking->jadwalPraktik?->tanggal ? \Carbon\Carbon::parse($booking->jadwalPraktik->tanggal)->format('Y-m-d') : '-' }}
+            . {{ $booking->jadwalPraktik?->jam_mulai ? \Carbon\Carbon::parse($booking->jadwalPraktik->jam_mulai)->format('H:i') : '-' }}
+            @if($booking->jadwalPraktik?->jam_selesai)
+            - {{ \Carbon\Carbon::parse($booking->jadwalPraktik->jam_selesai)->format('H:i') }}
+            @endif</small>
+            </div><span class="vk-status-wait">Menunggu verifikasi</span></div>
     @empty
         <div class="vk-empty-state"><i class="bi bi-inbox"></i><h3>Tidak ada permintaan baru</h3><p>Permintaan booking dari klien akan muncul di sini.</p></div>
     @endforelse
 </section>
 <section class="vk-panel"><div class="vk-panel-heading"><div><h2>Jadwal Hari Ini</h2><p>Sesi konsultasi yang telah terkonfirmasi</p></div></div>
     @forelse($sesiHariIni ?? [] as $booking)
-        <div class="vk-history-row"><span class="vk-avatar"><i class="bi bi-person"></i></span><div><strong>{{ $booking->klien?->user?->name ?? 'Klien' }}</strong><small>{{ $booking->jadwalPraktik?->jam_mulai ?? '-' }} – {{ $booking->jadwalPraktik?->jam_selesai ?? '-' }}</small></div><span class="vk-status-done">{{ ucfirst($booking->status) }}</span></div>
+        <div class="vk-history-row"><span class="vk-avatar"><i class="bi bi-person"></i></span><div><strong>{{ $booking->klien?->user?->name ?? 'Klien' }}</strong>
+            <small>{{ $booking->jadwalPraktik?->jam_mulai ? \Carbon\Carbon::parse($booking->jadwalPraktik->jam_mulai)->format('H:i') : '-' }}
+            - {{ $booking->jadwalPraktik?->jam_selesai ? \Carbon\Carbon::parse($booking->jadwalPraktik->jam_selesai)->format('H:i') : '-' }}</small>
+            </div><span class="vk-status-done">{{ ucfirst($booking->status) }}</span></div>
     @empty
         <div class="vk-empty-state"><i class="bi bi-calendar2"></i><h3>Belum ada sesi hari ini</h3></div>
     @endforelse

@@ -11,7 +11,7 @@ use App\Models\User;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
-use Override;
+use App\Models\KategoriMasalah;
 
 class CatatanSesiTest extends TestCase
 {
@@ -35,7 +35,7 @@ class CatatanSesiTest extends TestCase
         return array_merge([
             'catatan_teks' => 'Ringkasan sesi dan tugas mandiri untuk klien',
             'status_rekam' => 'final',
-            'kategori_id' => [1,2],
+            'kategori_id' => KategoriMasalah::orderBy('kategori_id')->limit(2)->pluck('kategori_id')->all(),
         ], $override);
     }
 

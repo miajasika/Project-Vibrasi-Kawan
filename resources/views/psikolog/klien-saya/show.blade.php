@@ -29,7 +29,7 @@
     <article class="vk-panel border-start border-4 border-danger-subtle py-4">
         <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
             <div class="d-flex flex-wrap align-items-center gap-2">
-                <h3 class="fs-5 m-0">Sesi{{ $b->nomor_sesi }}</h3>
+                <h3 class="fs-5 m-0">Sesi <span class="ms-1">{{ $b->nomor_sesi }}</span></h3>
                 <span class="vk-dot">•</span><span>{{ RiwayatSesi::tanggal($b) }}</span>
                 <span class="vk-dot">•</span><span>{{ RiwayatSesi::jam($b) }}</span>
                 <span class="vk-dot">•</span>

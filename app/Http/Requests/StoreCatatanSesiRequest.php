@@ -29,7 +29,7 @@ class StoreCatatanSesiRequest extends FormRequest
      */
     public function rules(): array
     {
-         $rekam = $this->route('rekam');
+        $rekam = $this->route('rekam');
         $sudahDipakai = $rekam
         ? $rekam->kategoriMasalah()->pluck('kategori_masalah.kategori_id')->all()
         : [];
@@ -38,9 +38,18 @@ class StoreCatatanSesiRequest extends FormRequest
             'is_berisiko' => ['nullable', 'boolean'],
             'status_rekam' => ['required', Rule::in(['draft', 'final'])],
             'kategori_id' => ['required', 'array', 'min:1'],
-            'kategori_id.*' => ['integer', 'distinct', Rule::exists('kategori_masalah', 'kategori_id')->where(
-                fn ($q) => $q->where(
-                    fn ($w) => $w->where('is_aktif', true)->orWhereIn('kategori_id', $sudahDipakai))),],
+            'kategori_id.*' => [
+                'integer',
+                'distinct',
+                Rule::exists('kategori_masalah', 'kategori_id')->where(function ($query) use ($sudahDipakai) {
+                    $query->where(function ($q) use ($sudahDipakai) {
+                        $q->where('is_aktif', true);
+                        if (!empty($sudahDipakai)) {
+                            $q->orWhereIn('kategori_id', $sudahDipakai);
+                        }
+                    });
+                }),
+            ],
             'lampiran' => ['nullable', 'file', 'mimes:pdf,jpg,jpeg,png', 'max:2048'],
             'hapus_lampiran' => ['nullable', 'boolean'],
         ];
