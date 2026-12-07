@@ -37,8 +37,7 @@
         </div>
         <div>
             <label for="jam_mulai">Jam Mulai</label>
-            <input type="time" id="jam_mulai" name="jam_mulai" value="{{ old('jam_mulai') }}" class="form-control">
-        </div>
+            <input type="time" id="jam_mulai" name="jam_mulai" max="22:59" value="{{ old('jam_mulai') }}" class="form-control">        </div>
         <div>
             <label for="jam_selesai">Jam Selesai</label>
             <input type="time" id="jam_selesai" name="jam_selesai" value="{{ old('jam_selesai') }}" class="form-control" readonly>
@@ -113,21 +112,10 @@
         </table>
     </div>
 
-    <div class="mt-3">{{ $jadwal->links() }}</div>
+    <div class="mt-3">{{ $jadwal->links('pagination::bootstrap-5') }}</div>
 </section>
 @endsection
 
 @push('scripts')
-<script>
-    const mulai = document.getElementById('jam_mulai');
-    const selesai = document.getElementById('jam_selesai');
-    function hitungSelesai() {
-        if (!mulai.value) return;
-        const [h, m] = mulai.value.split(':').map(Number);
-        const t = h * 60 + m + 60;
-        selesai.value = String(Math.floor(t / 60) % 24).padStart(2, '0') + ':' + String(t % 60).padStart(2, '0');
-    }
-    mulai.addEventListener('input', hitungSelesai);
-    hitungSelesai();
-</script>
+<script src="{{ asset('js/jadwal-durasi.js') }}"></script>
 @endpush

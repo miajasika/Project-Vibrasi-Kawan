@@ -27,8 +27,8 @@ class StoreSlotRequest extends FormRequest
     {
         return [
             'tanggal' => ['required', 'date', 'after_or_equal:today'],
-            'jam_mulai' => ['required', 'date_format:H:i'],
-            'jam_selesai' => ['required', 'date_format:H:i', 'after:jam_mulai']
+            'jam_mulai' => ['required', 'date_format:H:i', 'before:23:00'],
+            'jam_selesai' => ['required', 'date_format:H:i', 'after:jam_mulai'],
         ];
     }
 
@@ -57,6 +57,7 @@ class StoreSlotRequest extends FormRequest
             'tanggal.after_or_equal' => 'Tanggal tidak boleh sebelum hari ini.',
             'jam_mulai.required' => 'Jam mulai wajib diisi.',
             'jam_mulai.date_format' => 'Format jam mulai tidak valid.',
+            'jam_mulai.before' => 'Jam mulai paling lambat 22:59 agar sesi 60 menit selesai sebelum tengah malam.',
             'jam_selesai.required' => 'Jam selesai wajib diisi.',
             'jam_selesai.date_format' => 'Format jam selesai tidak valid.',
             'jam_selesai.after' => 'Jam selesai harus setelah jam mulai.',

@@ -27,4 +27,5 @@
 .jp-del { background: var(--vk-pale-2); color: #b3261e; border: 0; border-radius: 10px; padding: 7px 14px; font-weight: 600; font-size: .85rem; }
 .jp-edit { background: #fff; color: var(--vk-primary); border: 1px solid var(--vk-border); border-radius: 10px; padding: 7px 14px; font-weight: 600; font-size: .85rem; text-decoration: none; }
 .jp-lock { color: var(--vk-muted); font-size: .85rem; }
+.pagination{--bs-pagination-color:var(--vk-primary);--bs-pagination-hover-color:var(--vk-primary-dark);--bs-pagination-focus-color:var(--vk-primary-dark);--bs-pagination-active-bg:var(--vk-primary);--bs-pagination-active-border-color:var(--vk-primary)}
 @media (max-width: 860px) { .jp-form { grid-template-columns: 1fr; } }
