@@ -9,6 +9,7 @@ use App\Http\Controllers\Klien\CariPsikologController;
 use App\Http\Controllers\Klien\RiwayatKonselingController;
 Use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 Use App\Http\Controllers\Psikolog\DashboardController as PsikologDashboardController;
+use App\Http\Controllers\Psikolog\KonfirmasiBookingController;
 
 Route::get('/', function () {
     return view('landing');
@@ -40,6 +41,8 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
 
 Route::middleware(['auth', 'role:psikolog'])->group(function () {
     Route::get('/psikolog/dashboard', [PsikologDashboardController::class, 'index'])->name('psikolog.dashboard');
+    Route::post('/psikolog/booking/{booking}/terima', [KonfirmasiBookingController::class, 'terima'])->name('psikolog.booking.terima');
+    Route::post('/psikolog/booking/{booking}/tolak', [KonfirmasiBookingController::class, 'tolak'])->name('psikolog.booking.tolak');
 });
 
 Route::middleware(['auth', 'role:admin'])
