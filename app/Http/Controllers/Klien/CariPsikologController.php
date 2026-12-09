@@ -35,6 +35,7 @@ class CariPsikologController extends Controller
     public function show(Request $request, Psikolog $psikolog)
     {
         $psikolog->load('user');
+        abort_unless((bool) $psikolog->user?->is_aktif, 404);
 
         $tanggalChip = $psikolog->jadwalPraktik()
             ->tersedia()

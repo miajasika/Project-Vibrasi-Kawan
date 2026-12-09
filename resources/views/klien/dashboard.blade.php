@@ -23,7 +23,7 @@
     @endforelse
 </section>
 @if(isset($riwayatSingkat) && $riwayatSingkat->isNotEmpty())
-<section class="vk-panel vk-history-panel"><div class="vk-panel-heading"><div><h2>Riwayat Konseling</h2><p>Beberapa sesi yang telah kamu selesaikan</p></div><a href="{{ route('klien.riwayat.index') }}" class="vk-text-link">Lihat riwayat <i class="bi bi-arrow-right"></i></a>
+<section class="vk-panel vk-history-panel"><div class="vk-panel-heading"><div><h2>Riwayat Konseling</h2><p>Beberapa sesi yang telah kamu selesaikan</p></div><a href="{{ route('klien.riwayat-konseling.index') }}" class="vk-text-link">Lihat riwayat <i class="bi bi-arrow-right"></i></a>
     @foreach($riwayatSingkat as $riwayat)
         <div class="vk-history-row"><span class="vk-history-icon"><i class="bi bi-check2-circle"></i></span><div><strong>{{ $riwayat->jadwalPraktik?->psikolog?->user?->name ?? 'Psikolog' }}</strong><small>{{ $riwayat->jadwalPraktik?->tanggal ? \Illuminate\Support\Carbon::parse($riwayat->jadwalPraktik->tanggal)->translatedFormat('d F Y') : '-' }}</small></div><span class="vk-status-done">Selesai</span></div>
     @endforeach
