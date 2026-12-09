@@ -1,16 +1,15 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-Use App\Http\Controllers\Auth\LoginController;
-Use App\Http\Controllers\Auth\RegisterController;
+use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\Klien\DashboardController as KlienDashboardController;
 use App\Http\Controllers\Klien\BookingController;
 use App\Http\Controllers\Klien\CariPsikologController;
 use App\Http\Controllers\Klien\RiwayatKonselingController;
-Use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
-Use App\Http\Controllers\Psikolog\DashboardController as PsikologDashboardController;
-use App\Http\Controllers\Psikolog\KonfirmasiBookingController;
-use App\Http\Controllers\LandingController;
+use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
+use App\Http\Controllers\Psikolog\DashboardController as PsikologDashboardController;
+use App\Http\Controllers\Psikolog\JadwalPraktikController;
 
 Route::get('/', [LandingController::class, 'index'])->name('landing');
 
@@ -41,17 +40,7 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
 
 Route::middleware(['auth', 'role:psikolog'])->group(function () {
     Route::get('/psikolog/dashboard', [PsikologDashboardController::class, 'index'])->name('psikolog.dashboard');
-    Route::post('/psikolog/booking/{booking}/terima', [KonfirmasiBookingController::class, 'terima'])->name('psikolog.booking.terima');
-    Route::post('/psikolog/booking/{booking}/tolak', [KonfirmasiBookingController::class, 'tolak'])->name('psikolog.booking.tolak');
-});
-
-Route::middleware(['auth', 'role:admin'])
-->prefix('admin')
-->name('admin.')
-->group(function() {
-    Route::resource('kategori-masalah', \App\Http\Controllers\Admin\KategoriMasalahController::class)
-    ->parameters(['kategori-masalah'=> 'kategori'])
-    ->except(['create', 'show']);
-    Route::patch('kategori-masalah/{kategori}/toggle', [\App\Http\Controllers\Admin\KategoriMasalahController::class, 'toggle'])
-    ->name('kategori-masalah.toggle');
+    Route::resource('/psikolog/jadwal', JadwalPraktikController::class)
+        ->names('psikolog.jadwal')
+        ->except(['show', 'create']);
 });
