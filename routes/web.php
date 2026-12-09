@@ -52,3 +52,7 @@ Route::middleware(['auth', 'role:admin'])
     Route::patch('kategori-masalah/{kategori}/toggle', [\App\Http\Controllers\Admin\KategoriMasalahController::class, 'toggle'])
     ->name('kategori-masalah.toggle');
 });
+
+Route::middleware(['auth', 'role:psikolog,admin'])
+    ->get('laporan', [\App\Http\Controllers\LaporanController::class, 'index'])
+    ->name('laporan.index');
