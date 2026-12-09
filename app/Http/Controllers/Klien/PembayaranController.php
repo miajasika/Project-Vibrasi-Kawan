@@ -53,11 +53,11 @@ class PembayaranController extends Controller
             return back()->with('error', 'Bukti pembayaran tidak dapat diunggah untuk status tagihan saat ini.');
         }
 
-        if ($pembayaran->bukti_pembayaran && Storage::exists($pembayaran->bukti_pembayaran)) {
-            Storage::delete($pembayaran->bukti_pembayaran);
+        if ($pembayaran->bukti_pembayaran && Storage::disk('local')->exists($pembayaran->bukti_pembayaran)) {
+            Storage::disk('local')->delete($pembayaran->bukti_pembayaran);
         }
 
-        $path = $request->file('bukti_pembayaran')->store('bukti-pembayaran');
+        $path = $request->file('bukti_pembayaran')->store('bukti-pembayaran', 'local');
 
         $pembayaran->update([
             'bukti_pembayaran' => $path,
@@ -82,11 +82,14 @@ class PembayaranController extends Controller
 
         abort_if(! $isPemilikKlien && ! $isPsikologTerkait, 403, 'Anda tidak memiliki akses ke bukti pembayaran ini.');
 
-        if (! $pembayaran->bukti_pembayaran || ! Storage::exists($pembayaran->bukti_pembayaran)) {
+        /** @var \Illuminate\Filesystem\FilesystemAdapter $disk */
+        $disk = Storage::disk('local');
+
+        if (! $pembayaran->bukti_pembayaran || ! $disk->exists($pembayaran->bukti_pembayaran)) {
             abort(404, 'File bukti pembayaran tidak ditemukan.');
         }
 
-        return Storage::response($pembayaran->bukti_pembayaran);
+        return $disk->response($pembayaran->bukti_pembayaran);
     }
 
     private function pastikanMilikKlien(Pembayaran $pembayaran): void
