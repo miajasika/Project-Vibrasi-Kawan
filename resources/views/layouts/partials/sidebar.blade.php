@@ -1,10 +1,24 @@
 @php
-    $role = auth()->user()->role->nama ?? 'klien';
+    $role = auth()->user()?->role;
     $menuKlien = [
-        ['route' => 'klien.dashboard', 'active' => 'klien.dashboard', 'label' => 'Dashboard', 'icon' => 'bi-grid'],
-        ['route' => 'klien.cari-psikolog.index', 'active' => 'klien.cari-psikolog.*', 'label' => 'Cari Psikolog', 'icon' => 'bi-search'],
-        ['route' => 'klien.riwayat-konseling.index', 'active' => 'klien.riwayat-konseling.*', 'label' => 'Riwayat Konseling', 'icon' => 'bi-clock-history'],
-        ['route' => 'klien.pembayaran.index', 'active' => 'klien.pembayaran.*', 'label' => 'Pembayaran', 'icon' => 'bi-credit-card'],
+        ['route' => 'klien.dashboard', 'active' => 'klien.dashboard', 'url' => route('klien.dashboard'), 'label' => 'Dashboard', 'icon' => 'bi-grid'],
+        ['route' => 'klien.cari-psikolog.index', 'active' => 'klien.cari-psikolog.*', 'url' => route('klien.cari-psikolog.index'), 'label' => 'Cari Psikolog', 'icon' => 'bi-search'],
+        ['route' => 'klien.riwayat-konseling.index', 'active' => 'klien.riwayat-konseling.*', 'url' => route('klien.riwayat-konseling.index'), 'label' => 'Riwayat Konseling', 'icon' => 'bi-clock-history'],
+        ['route' => 'klien.pembayaran.index', 'active' => 'klien.pembayaran.*', 'url' => route('klien.pembayaran.index'), 'label' => 'Pembayaran', 'icon' => 'bi-credit-card'],
+    ];
+    $menuPsikolog = [
+        ['route' => 'psikolog.dashboard', 'active' => 'psikolog.dashboard', 'url' => route('psikolog.dashboard'), 'label' => 'Dashboard', 'icon' => 'bi-grid'],
+        ['route' => 'psikolog.jadwal.index', 'active' => 'psikolog.jadwal.*', 'url' => route('psikolog.jadwal.index'), 'label' => 'Atur Jadwal', 'icon' => 'bi-calendar-plus'],
+        ['route' => null, 'active' => null, 'url' => '#', 'label' => 'Klien Saya', 'icon' => 'bi-people'],
+        ['route' => 'psikolog.pembayaran.index', 'active' => 'psikolog.pembayaran.*', 'url' => route('psikolog.pembayaran.index'), 'label' => 'Pembayaran', 'icon' => 'bi-wallet2'],
+        ['route' => null, 'active' => null, 'url' => '#', 'label' => 'Laporan', 'icon' => 'bi-bar-chart-line'],
+    ];
+    $menuAdmin = [
+        ['route' => 'admin.dashboard', 'active' => 'admin.dashboard', 'url' => route('admin.dashboard'), 'label' => 'Dashboard', 'icon' => 'bi-grid'],
+        ['route' => 'admin.psikolog.index', 'active' => 'admin.psikolog.*', 'url' => route('admin.psikolog.index'), 'label' => 'Kelola Psikolog', 'icon' => 'bi-person-badge'],
+        ['route' => null, 'active' => null, 'url' => '#', 'label' => 'Kelola Klien', 'icon' => 'bi-people'],
+        ['route' => 'admin.kategori-masalah.index', 'active' => 'admin.kategori-masalah.*', 'url' => route('admin.kategori-masalah.index'), 'label' => 'Kategori Masalah', 'icon' => 'bi-tags'],
+        ['route' => null, 'active' => null, 'url' => '#', 'label' => 'Laporan', 'icon' => 'bi-bar-chart-line'],
     ];
 @endphp
 <aside class="app-sidebar vk-sidebar" data-bs-theme="light">
@@ -20,28 +34,29 @@
                 @if ($role === 'klien')
                     @foreach ($menuKlien as $item)
                         <li class="nav-item">
-                            <a href="{{ route($item['route']) }}" class="nav-link {{ request()->routeIs($item['active']) ? 'active' : '' }}">
+                            <a href="{{ $item['url'] }}" class="nav-link {{ $item['active'] && request()->routeIs($item['active']) ? 'active' : '' }}">
                                 <i class="nav-icon bi {{ $item['icon'] }}"></i><p>{{ $item['label'] }}</p>
                             </a>
                         </li>
                     @endforeach
                 @elseif ($role === 'psikolog')
-                    <li class="nav-item"><a href="{{ route('psikolog.dashboard') }}" class="nav-link {{ request()->routeIs('psikolog.dashboard') ? 'active' : '' }}"><i class="nav-icon bi bi-grid"></i><p>Dashboard</p></a></li>
-                    <li class="nav-item">
-                        <a href="{{ route('psikolog.pembayaran.index') }}" class="nav-link {{ request()->routeIs('psikolog.pembayaran.*') ? 'active' : '' }}">
-                            <i class="nav-icon bi bi-wallet2"></i><p>Pembayaran</p>
-                        </a>
-                    </li>
+                    @foreach ($menuPsikolog as $item)
+                        <li class="nav-item">
+                            <a href="{{ $item['url'] }}" class="nav-link {{ $item['active'] && request()->routeIs($item['active']) ? 'active' : '' }}">
+                                <i class="nav-icon bi {{ $item['icon'] }}"></i><p>{{ $item['label'] }}</p>
+                            </a>
+                        </li>
+                    @endforeach
                 @else
-                    <li class="nav-item"><a href="{{ route('admin.dashboard') }}" class="nav-link {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}"><i class="nav-icon bi bi-grid"></i><p>Dashboard</p></a></li>
+                    @foreach ($menuAdmin as $item)
+                        <li class="nav-item">
+                            <a href="{{ $item['url'] }}" class="nav-link {{ $item['active'] && request()->routeIs($item['active']) ? 'active' : '' }}">
+                                <i class="nav-icon bi {{ $item['icon'] }}"></i><p>{{ $item['label'] }}</p>
+                            </a>
+                        </li>
+                    @endforeach
                 @endif
             </ul>
         </nav>
-    </div>
-    <div class="vk-sidebar-bottom">
-        <form action="{{ route('logout') }}" method="POST">
-            @csrf
-            <button class="nav-link vk-logout" type="submit"><i class="bi bi-box-arrow-left"></i><span>Keluar</span></button>
-        </form>
     </div>
 </aside>

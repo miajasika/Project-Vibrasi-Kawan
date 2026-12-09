@@ -21,7 +21,6 @@ class Pembayaran extends Model
 
     protected $fillable = [
         'booking_id',
-        'psikolog_id',
         'jumlah',
         'bukti_pembayaran',
         'status_pembayaran',
