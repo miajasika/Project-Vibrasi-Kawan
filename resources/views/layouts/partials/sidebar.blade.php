@@ -11,14 +11,14 @@
         ['route' => null, 'url' => '#', 'label' => 'Atur Jadwal', 'icon' => 'bi-calendar-plus'],
         ['route' => null, 'url' => '#', 'label' => 'Klien Saya', 'icon' => 'bi-people'],
         ['route' => null, 'url' => '#', 'label' => 'Pembayaran', 'icon' => 'bi-credit-card'],
-        ['route' => null, 'url' => '#', 'label' => 'Laporan', 'icon' => 'bi-bar-chart-line'],
+        ['route' => 'laporan.*', 'url' => route('laporan.index'), 'label' => 'Laporan', 'icon' => 'bi-bar-chart-line'],
     ];
     $menuAdmin = [
         ['route' => 'admin.dashboard', 'url' => route('admin.dashboard'), 'label' => 'Dashboard', 'icon' => 'bi-grid'],
         ['route' => null, 'url' => '#', 'label' => 'Kelola Psikolog', 'icon' => 'bi-person-badge'],
         ['route' => null, 'url' => '#', 'label' => 'Kelola Klien', 'icon' => 'bi-people'],
         ['route' => null, 'url' => '#', 'label' => 'Kategori Masalah', 'icon' => 'bi-tags'],
-        ['route' => null, 'url' => '#', 'label' => 'Laporan', 'icon' => 'bi-bar-chart-line'],
+        ['route' => 'laporan.*', 'url' => route('laporan.index'), 'label' => 'Laporan', 'icon' => 'bi-bar-chart-line'],
     ];
 @endphp
 <aside class="app-sidebar vk-sidebar" data-bs-theme="light">

@@ -78,3 +78,7 @@ Route::middleware(['auth', 'role:admin'])
     ->name('kategori-masalah.toggle');
     
 });
+
+Route::middleware(['auth', 'role:psikolog,admin'])
+    ->get('laporan', [\App\Http\Controllers\LaporanController::class, 'index'])
+    ->name('laporan.index');
