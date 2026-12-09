@@ -11,6 +11,7 @@ class KategoriMasalah extends Model {
     protected $table = 'kategori_masalah';
     protected $primaryKey = 'kategori_id';
     protected $fillable = ['nama', 'is_aktif',];
+    protected $casts = ['is_aktif' => 'boolean',];
 
     public function rekamKlinis(){
         return $this->belongsToMany(RekamKlinis::class, 'rekam_klinis_kategori', 'kategori_id', 'rekam_klinis_id');
