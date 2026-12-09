@@ -1,24 +1,25 @@
 @php
-    $role = auth()->user()->role->nama ?? 'klien';
-   $menuKlien = [
-    ['route' => 'klien.dashboard', 'url' => route('klien.dashboard'), 'label' => 'Dashboard', 'icon' => 'bi-grid'],
-    ['route' => 'klien.cari-psikolog.index', 'url' => route('klien.cari-psikolog.index'), 'label' => 'Cari Psikolog', 'icon' => 'bi-search'],
-    ['route' => 'klien.catatan-sesi.index', 'url' => route('klien.catatan-sesi.index'), 'label' => 'Catatan Sesi', 'icon' => 'bi-journal-text'],
-    ['route' => 'klien.riwayat-konseling.index', 'url' => route('klien.riwayat-konseling.index'), 'label' => 'Riwayat Konseling', 'icon' => 'bi-clock-history'],
-];
+$role = auth()->user()?->role?->nama ?? 'klien';
+    $menuKlien = [
+        ['route' => 'klien.dashboard', 'active' => 'klien.dashboard', 'url' => route('klien.dashboard'), 'label' => 'Dashboard', 'icon' => 'bi-grid'],
+        ['route' => 'klien.cari-psikolog.index', 'active' => 'klien.cari-psikolog.*', 'url' => route('klien.cari-psikolog.index'), 'label' => 'Cari Psikolog', 'icon' => 'bi-search'],
+        ['route' => 'klien.catatan-sesi.index', 'active' => 'klien.catatan-sesi.*', 'url' => route('klien.catatan-sesi.index'), 'label' => 'Catatan Sesi', 'icon' => 'bi-journal-text'],
+        ['route' => 'klien.riwayat-konseling.index', 'active' => 'klien.riwayat-konseling.*', 'url' => route('klien.riwayat-konseling.index'), 'label' => 'Riwayat Konseling', 'icon' => 'bi-clock-history'],
+        ['route' => 'klien.pembayaran.index', 'active' => 'klien.pembayaran.*', 'url' => route('klien.pembayaran.index'), 'label' => 'Pembayaran', 'icon' => 'bi-credit-card'],
+    ];
     $menuPsikolog = [
-        ['route' => 'psikolog.dashboard', 'url' => route('psikolog.dashboard'), 'label' => 'Dashboard', 'icon' => 'bi-grid'],
-        ['route' => null, 'url' => '#', 'label' => 'Atur Jadwal', 'icon' => 'bi-calendar-plus'],
-        ['route' => null, 'url' => '#', 'label' => 'Klien Saya', 'icon' => 'bi-people'],
-        ['route' => null, 'url' => '#', 'label' => 'Pembayaran', 'icon' => 'bi-credit-card'],
-        ['route' => 'laporan.*', 'url' => route('laporan.index'), 'label' => 'Laporan', 'icon' => 'bi-bar-chart-line'],
+        ['route' => 'psikolog.dashboard', 'active' => 'psikolog.dashboard', 'url' => route('psikolog.dashboard'), 'label' => 'Dashboard', 'icon' => 'bi-grid'],
+        ['route' => 'psikolog.jadwal.index', 'active' => 'psikolog.jadwal.*', 'url' => route('psikolog.jadwal.index'), 'label' => 'Atur Jadwal', 'icon' => 'bi-calendar-plus'],
+        ['route' => null, 'active' => null, 'url' => '#', 'label' => 'Klien Saya', 'icon' => 'bi-people'],
+        ['route' => 'psikolog.pembayaran.index', 'active' => 'psikolog.pembayaran.*', 'url' => route('psikolog.pembayaran.index'), 'label' => 'Pembayaran', 'icon' => 'bi-wallet2'],
+        ['route' => 'laporan.index', 'active' => 'laporan.*', 'url' => route('laporan.index'), 'label' => 'Laporan', 'icon' => 'bi-bar-chart-line'],
     ];
     $menuAdmin = [
-        ['route' => 'admin.dashboard', 'url' => route('admin.dashboard'), 'label' => 'Dashboard', 'icon' => 'bi-grid'],
-        ['route' => null, 'url' => '#', 'label' => 'Kelola Psikolog', 'icon' => 'bi-person-badge'],
-        ['route' => null, 'url' => '#', 'label' => 'Kelola Klien', 'icon' => 'bi-people'],
-        ['route' => null, 'url' => '#', 'label' => 'Kategori Masalah', 'icon' => 'bi-tags'],
-        ['route' => 'laporan.*', 'url' => route('laporan.index'), 'label' => 'Laporan', 'icon' => 'bi-bar-chart-line'],
+        ['route' => 'admin.dashboard', 'active' => 'admin.dashboard', 'url' => route('admin.dashboard'), 'label' => 'Dashboard', 'icon' => 'bi-grid'],
+        ['route' => 'admin.psikolog.index', 'active' => 'admin.psikolog.*', 'url' => route('admin.psikolog.index'), 'label' => 'Kelola Psikolog', 'icon' => 'bi-person-badge'],
+        ['route' => null, 'active' => null, 'url' => '#', 'label' => 'Kelola Klien', 'icon' => 'bi-people'],
+        ['route' => 'admin.kategori-masalah.index', 'active' => 'admin.kategori-masalah.*', 'url' => route('admin.kategori-masalah.index'), 'label' => 'Kategori Masalah', 'icon' => 'bi-tags'],
+        ['route' => 'laporan.index', 'active' => 'laporan.*', 'url' => route('laporan.index'), 'label' => 'Laporan', 'icon' => 'bi-bar-chart-line'],
     ];
 @endphp
 <aside class="app-sidebar vk-sidebar" data-bs-theme="light">
@@ -34,7 +35,7 @@
                 @if ($role === 'klien')
                     @foreach ($menuKlien as $item)
                         <li class="nav-item">
-                            <a href="{{ $item['url'] }}" class="nav-link {{ $item['route'] && request()->routeIs($item['route']) ? 'active' : '' }}">
+                            <a href="{{ $item['url'] }}" class="nav-link {{ $item['active'] && request()->routeIs($item['active']) ? 'active' : '' }}">
                                 <i class="nav-icon bi {{ $item['icon'] }}"></i><p>{{ $item['label'] }}</p>
                             </a>
                         </li>
@@ -42,7 +43,7 @@
                 @elseif ($role === 'psikolog')
                     @foreach ($menuPsikolog as $item)
                         <li class="nav-item">
-                            <a href="{{ $item['url'] }}" class="nav-link {{ $item['route'] && request()->routeIs($item['route']) ? 'active' : '' }}">
+                            <a href="{{ $item['url'] }}" class="nav-link {{ $item['active'] && request()->routeIs($item['active']) ? 'active' : '' }}">
                                 <i class="nav-icon bi {{ $item['icon'] }}"></i><p>{{ $item['label'] }}</p>
                             </a>
                         </li>
@@ -50,7 +51,7 @@
                 @else
                     @foreach ($menuAdmin as $item)
                         <li class="nav-item">
-                            <a href="{{ $item['url'] }}" class="nav-link {{ $item['route'] && request()->routeIs($item['route']) ? 'active' : '' }}">
+                            <a href="{{ $item['url'] }}" class="nav-link {{ $item['active'] && request()->routeIs($item['active']) ? 'active' : '' }}">
                                 <i class="nav-icon bi {{ $item['icon'] }}"></i><p>{{ $item['label'] }}</p>
                             </a>
                         </li>
@@ -58,11 +59,5 @@
                 @endif
             </ul>
         </nav>
-    </div>
-    <div class="vk-sidebar-bottom">
-        <form action="{{ route('logout') }}" method="POST">
-            @csrf
-            <button class="nav-link vk-logout" type="submit"><i class="bi bi-box-arrow-left"></i><span>Keluar</span></button>
-        </form>
     </div>
 </aside>
