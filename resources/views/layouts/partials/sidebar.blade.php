@@ -1,10 +1,24 @@
 @php
     $role = auth()->user()->role->nama ?? 'klien';
-    $menuKlien = [
-        ['route' => 'klien.dashboard', 'label' => 'Dashboard', 'icon' => 'bi-grid'],
-        ['route' => 'klien.cari-psikolog.index', 'label' => 'Cari Psikolog', 'icon' => 'bi-search'],
-        ['route' => 'klien.catatan-sesi.index', 'label' => 'Catatan Sesi', 'icon' => 'bi-journal-text'],
-        ['route' => 'klien.riwayat-konseling.index', 'label' => 'Riwayat Konseling', 'icon' => 'bi-clock-history'],
+   $menuKlien = [
+    ['route' => 'klien.dashboard', 'url' => route('klien.dashboard'), 'label' => 'Dashboard', 'icon' => 'bi-grid'],
+    ['route' => 'klien.cari-psikolog.index', 'url' => route('klien.cari-psikolog.index'), 'label' => 'Cari Psikolog', 'icon' => 'bi-search'],
+    ['route' => 'klien.catatan-sesi.index', 'url' => route('klien.catatan-sesi.index'), 'label' => 'Catatan Sesi', 'icon' => 'bi-journal-text'],
+    ['route' => 'klien.riwayat-konseling.index', 'url' => route('klien.riwayat-konseling.index'), 'label' => 'Riwayat Konseling', 'icon' => 'bi-clock-history'],
+];
+    $menuPsikolog = [
+        ['route' => 'psikolog.dashboard', 'url' => route('psikolog.dashboard'), 'label' => 'Dashboard', 'icon' => 'bi-grid'],
+        ['route' => null, 'url' => '#', 'label' => 'Atur Jadwal', 'icon' => 'bi-calendar-plus'],
+        ['route' => null, 'url' => '#', 'label' => 'Klien Saya', 'icon' => 'bi-people'],
+        ['route' => null, 'url' => '#', 'label' => 'Pembayaran', 'icon' => 'bi-credit-card'],
+        ['route' => null, 'url' => '#', 'label' => 'Laporan', 'icon' => 'bi-bar-chart-line'],
+    ];
+    $menuAdmin = [
+        ['route' => 'admin.dashboard', 'url' => route('admin.dashboard'), 'label' => 'Dashboard', 'icon' => 'bi-grid'],
+        ['route' => null, 'url' => '#', 'label' => 'Kelola Psikolog', 'icon' => 'bi-person-badge'],
+        ['route' => null, 'url' => '#', 'label' => 'Kelola Klien', 'icon' => 'bi-people'],
+        ['route' => null, 'url' => '#', 'label' => 'Kategori Masalah', 'icon' => 'bi-tags'],
+        ['route' => null, 'url' => '#', 'label' => 'Laporan', 'icon' => 'bi-bar-chart-line'],
     ];
 @endphp
 <aside class="app-sidebar vk-sidebar" data-bs-theme="light">
@@ -20,16 +34,27 @@
                 @if ($role === 'klien')
                     @foreach ($menuKlien as $item)
                         <li class="nav-item">
-                            <a href="{{ route($item['route']) }}" class="nav-link {{ request()->routeIs($item['route']) ? 'active' : '' }}">
+                            <a href="{{ $item['url'] }}" class="nav-link {{ $item['route'] && request()->routeIs($item['route']) ? 'active' : '' }}">
                                 <i class="nav-icon bi {{ $item['icon'] }}"></i><p>{{ $item['label'] }}</p>
                             </a>
                         </li>
                     @endforeach
                 @elseif ($role === 'psikolog')
-                    <li class="nav-item"><a href="{{ route('psikolog.dashboard') }}" class="nav-link {{ request()->routeIs('psikolog.dashboard') ? 'active' : '' }}"><i class="nav-icon bi bi-grid"></i><p>Dashboard</p></a></li>
-                    <li class="nav-item"><a href="{{ route('psikolog.klien.index') }}" class="nav-link {{ request()->routeIs('psikolog.klien.*', 'psikolog.catatan-sesi.*') ? 'active' : '' }}"><i class="nav-icon bi bi-people"></i><p>Klien Saya</p></a></li>
+                    @foreach ($menuPsikolog as $item)
+                        <li class="nav-item">
+                            <a href="{{ $item['url'] }}" class="nav-link {{ $item['route'] && request()->routeIs($item['route']) ? 'active' : '' }}">
+                                <i class="nav-icon bi {{ $item['icon'] }}"></i><p>{{ $item['label'] }}</p>
+                            </a>
+                        </li>
+                    @endforeach
                 @else
-                    <li class="nav-item"><a href="{{ route('admin.dashboard') }}" class="nav-link {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}"><i class="nav-icon bi bi-grid"></i><p>Dashboard</p></a></li>
+                    @foreach ($menuAdmin as $item)
+                        <li class="nav-item">
+                            <a href="{{ $item['url'] }}" class="nav-link {{ $item['route'] && request()->routeIs($item['route']) ? 'active' : '' }}">
+                                <i class="nav-icon bi {{ $item['icon'] }}"></i><p>{{ $item['label'] }}</p>
+                            </a>
+                        </li>
+                    @endforeach
                 @endif
             </ul>
         </nav>

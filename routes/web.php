@@ -1,22 +1,22 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-Use App\Http\Controllers\Auth\LoginController;
-Use App\Http\Controllers\Auth\RegisterController;
+use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\Klien\DashboardController as KlienDashboardController;
 use App\Http\Controllers\Klien\BookingController;
 use App\Http\Controllers\Klien\CariPsikologController;
 use App\Http\Controllers\Klien\RiwayatKonselingController;
-Use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
-Use App\Http\Controllers\Psikolog\DashboardController as PsikologDashboardController;
-Use App\Http\Controllers\Psikolog\CatatanSesiController as PsikologCatatanSesiController;
-Use App\Http\Controllers\Psikolog\KlienSayaController;
+use App\Http\Controllers\Psikolog\CatatanSesiController as PsikologCatatanSesiController;
+use App\Http\Controllers\Psikolog\KlienSayaController;
 use App\Http\Controllers\Klien\CatatanSesiController as KlienCatatanSesiController;
 use App\Http\Controllers\CatatanSesiLampiranController;
+use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
+use App\Http\Controllers\Psikolog\DashboardController as PsikologDashboardController;
+use App\Http\Controllers\Psikolog\JadwalPraktikController;
+use App\Http\Controllers\LandingController;
 
-Route::get('/', function () {
-    return view('landing');
-});
+Route::get('/', [LandingController::class, 'index'])->name('landing');
 
 Route::middleware('guest')->group(function () {
     Route::get('/login', [LoginController::class, 'showLogin'])->name('login');
@@ -40,13 +40,11 @@ Route::middleware(['auth', 'role:klien'])->group(function () {
 
 Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::get('/admin/dashboard', [AdminDashboardController::class, 'index'])->name('admin.dashboard');
-});
-
-Route::middleware(['auth', 'role:psikolog'])->group(function () {
-    Route::get('/psikolog/dashboard', [PsikologDashboardController::class, 'index'])->name('psikolog.dashboard');
-});
-
+    Route::resource('/admin/psikolog', \App\Http\Controllers\Admin\PsikologController::class)->names('admin.psikolog');
+}); 
+  
 Route::middleware(['auth', 'role:psikolog'])->prefix('psikolog')->name('psikolog.')->group(function () {
+    Route::get('dashboard', [PsikologDashboardController::class, 'index'])->name('dashboard');
     Route::get('klien-saya', [KlienSayaController::class, 'index'])->name('klien.index');
     Route::get('klien-saya/{klien}', [KlienSayaController::class, 'show'])->name('klien.show');
 
@@ -55,6 +53,9 @@ Route::middleware(['auth', 'role:psikolog'])->prefix('psikolog')->name('psikolog
     Route::get('catatan-sesi/{rekam}', [PsikologCatatanSesiController::class, 'show'])->name('catatan-sesi.show');
     Route::get('catatan-sesi/{rekam}/edit', [PsikologCatatanSesiController::class, 'edit'])->name('catatan-sesi.edit');
     Route::put('catatan-sesi/{rekam}', [PsikologCatatanSesiController::class, 'update'])->name('catatan-sesi.update');
+    Route::resource('jadwal', JadwalPraktikController::class)
+        ->names('jadwal')
+        ->except(['show', 'create']);
 });
 
 Route::middleware(['auth', 'role:klien'])->prefix('klien')->name('klien.')->group(function () {
@@ -65,6 +66,7 @@ Route::middleware(['auth', 'role:klien'])->prefix('klien')->name('klien.')->grou
 Route::middleware(['auth', 'role:psikolog,klien'])
     ->get('catatan-sesi/{rekam}/lampiran', CatatanSesiLampiranController::class)
     ->name('catatan-sesi.lampiran');
+
 Route::middleware(['auth', 'role:admin'])
 ->prefix('admin')
 ->name('admin.')
@@ -74,4 +76,5 @@ Route::middleware(['auth', 'role:admin'])
     ->except(['create', 'show']);
     Route::patch('kategori-masalah/{kategori}/toggle', [\App\Http\Controllers\Admin\KategoriMasalahController::class, 'toggle'])
     ->name('kategori-masalah.toggle');
+    
 });

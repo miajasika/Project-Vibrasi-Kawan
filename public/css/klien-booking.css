@@ -1,0 +1,5 @@
+.kb-photo{width:96px;height:96px;flex:none;border-radius:20px;object-fit:cover}
+.kb-initial{display:grid;place-items:center;background:var(--vk-pale-2);color:var(--vk-primary);font-size:1.6rem;font-weight:700}
+.kb-select{min-height:46px;border-radius:10px;background-color:var(--vk-pale);border-color:transparent;font-size:13px}
+.kb-price{font-size:1.8rem;font-weight:800;color:var(--vk-primary)}
+.kb-slot-time{display:flex;align-items:center;gap:10px;font-size:1.7rem;font-weight:800;color:var(--vk-ink);margin-top:4px}
