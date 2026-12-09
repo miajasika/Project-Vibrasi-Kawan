@@ -65,3 +65,13 @@ Route::middleware(['auth', 'role:klien'])->prefix('klien')->name('klien.')->grou
 Route::middleware(['auth', 'role:psikolog,klien'])
     ->get('catatan-sesi/{rekam}/lampiran', CatatanSesiLampiranController::class)
     ->name('catatan-sesi.lampiran');
+Route::middleware(['auth', 'role:admin'])
+->prefix('admin')
+->name('admin.')
+->group(function() {
+    Route::resource('kategori-masalah', \App\Http\Controllers\Admin\KategoriMasalahController::class)
+    ->parameters(['kategori-masalah'=> 'kategori'])
+    ->except(['create', 'show']);
+    Route::patch('kategori-masalah/{kategori}/toggle', [\App\Http\Controllers\Admin\KategoriMasalahController::class, 'toggle'])
+    ->name('kategori-masalah.toggle');
+});
