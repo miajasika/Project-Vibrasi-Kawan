@@ -51,7 +51,7 @@ class StoreCatatanSesiRequest extends FormRequest
                 }),
             ],
             'lampiran' => ['nullable', 'file', 'mimes:pdf,jpg,jpeg,png', 'max:2048'],
-            'hapus_lampiran' => ['nullable', 'boolean'],
+            'hapus_lampiran' => ['nullable', 'boolean', 'prohibits:lampiran'],
         ];
     }
     public function messages(): array{
