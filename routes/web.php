@@ -13,6 +13,7 @@ use App\Http\Controllers\Psikolog\KlienSayaController;
 use App\Http\Controllers\Klien\CatatanSesiController as KlienCatatanSesiController;
 use App\Http\Controllers\CatatanSesiLampiranController;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
+use App\Http\Controllers\Admin\KlienController;
 use App\Http\Controllers\Psikolog\DashboardController as PsikologDashboardController;
 use App\Http\Controllers\Psikolog\JadwalPraktikController;
 
@@ -41,6 +42,8 @@ Route::middleware(['auth', 'role:klien'])->group(function () {
 Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::get('/admin/dashboard', [AdminDashboardController::class, 'index'])->name('admin.dashboard');
     Route::resource('/admin/psikolog', \App\Http\Controllers\Admin\PsikologController::class)->names('admin.psikolog');
+    Route::get('/admin/klien', [KlienController::class, 'index'])->name('admin.klien.index');
+    Route::patch('/admin/klien/{klien}/toggle-aktif', [KlienController::class, 'toggleAktif'])->name('admin.klien.toggle-aktif');
 });
 
 Route::middleware(['auth', 'role:psikolog'])->prefix('psikolog')->name('psikolog.')->group(function () {
