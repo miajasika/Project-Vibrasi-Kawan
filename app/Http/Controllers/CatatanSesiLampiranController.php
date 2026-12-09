@@ -6,6 +6,7 @@ use App\Models\RekamKlinis;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Storage;
 use Symfony\Component\HttpFoundation\StreamedResponse;
+use Illuminate\Filesystem\FilesystemAdapter;
 
 class CatatanSesiLampiranController extends Controller
 {
@@ -15,9 +16,10 @@ class CatatanSesiLampiranController extends Controller
     public function __invoke(RekamKlinis $rekam): StreamedResponse
     {
         Gate::authorize('view', $rekam);
+        /** @var FilesystemAdapter $disk */
         $disk = Storage::disk('local');
         abort_unless($rekam->file && $disk->exists($rekam->file), 404, 'Lampiran tidak ditemukan');
         $ext = pathinfo($rekam->file, PATHINFO_EXTENSION);
-        return Storage::download($rekam->file, "Lampiran-sesi-{$rekam->rekam_klinis_id}.{$ext}");
+        return $disk->download($rekam->file, "Lampiran-sesi-{$rekam->rekam_klinis_id}.{$ext}");
     }
 }
