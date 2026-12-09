@@ -9,6 +9,10 @@ use App\Http\Controllers\Klien\BookingController;
 use App\Http\Controllers\Klien\CariPsikologController;
 use App\Http\Controllers\Klien\RiwayatKonselingController;
 use App\Http\Controllers\Klien\PembayaranController as KlienPembayaranController;
+use App\Http\Controllers\Psikolog\CatatanSesiController as PsikologCatatanSesiController;
+use App\Http\Controllers\Psikolog\KlienSayaController;
+use App\Http\Controllers\Klien\CatatanSesiController as KlienCatatanSesiController;
+use App\Http\Controllers\CatatanSesiLampiranController;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Psikolog\DashboardController as PsikologDashboardController;
 use App\Http\Controllers\Psikolog\JadwalPraktikController;
@@ -47,18 +51,26 @@ Route::middleware(['auth', 'role:klien'])->group(function () {
 Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::get('/admin/dashboard', [AdminDashboardController::class, 'index'])->name('admin.dashboard');
     Route::resource('/admin/psikolog', \App\Http\Controllers\Admin\PsikologController::class)->names('admin.psikolog');
-});
+}); 
+  
+Route::middleware(['auth', 'role:psikolog'])->prefix('psikolog')->name('psikolog.')->group(function () {
+    Route::get('dashboard', [PsikologDashboardController::class, 'index'])->name('dashboard');
+    Route::get('klien-saya', [KlienSayaController::class, 'index'])->name('klien.index');
+    Route::get('klien-saya/{klien}', [KlienSayaController::class, 'show'])->name('klien.show');
 
-Route::middleware(['auth', 'role:psikolog'])->group(function () {
-    Route::get('/psikolog/dashboard', [PsikologDashboardController::class, 'index'])->name('psikolog.dashboard');
-    Route::resource('/psikolog/jadwal', JadwalPraktikController::class)
-        ->names('psikolog.jadwal')
+    Route::get('booking/{booking}/catatan-sesi/create', [PsikologCatatanSesiController::class, 'create'])->name('catatan-sesi.create');
+    Route::post('booking/{booking}/catatan-sesi',  [PsikologCatatanSesiController::class, 'store'])->name('catatan-sesi.store');
+    Route::get('catatan-sesi/{rekam}', [PsikologCatatanSesiController::class, 'show'])->name('catatan-sesi.show');
+    Route::get('catatan-sesi/{rekam}/edit', [PsikologCatatanSesiController::class, 'edit'])->name('catatan-sesi.edit');
+    Route::put('catatan-sesi/{rekam}', [PsikologCatatanSesiController::class, 'update'])->name('catatan-sesi.update');
+    Route::resource('jadwal', JadwalPraktikController::class)
+        ->names('jadwal')
         ->except(['show', 'create']);
-    Route::get('/psikolog/booking/{booking}/selesai', [PenyelesaianSesiController::class, 'create'])->name('psikolog.sesi.selesai.create');
-    Route::post('/psikolog/booking/{booking}/selesai', [PenyelesaianSesiController::class, 'store'])->name('psikolog.sesi.selesai.store');
-    Route::get('/psikolog/pembayaran', [PsikologPembayaranController::class, 'index'])->name('psikolog.pembayaran.index');
-    Route::get('/psikolog/pembayaran/{pembayaran}', [PsikologPembayaranController::class, 'show'])->name('psikolog.pembayaran.show');
-    Route::patch('/psikolog/pembayaran/{pembayaran}/verifikasi', [PsikologPembayaranController::class, 'verifikasi'])->name('psikolog.pembayaran.verifikasi');
+   Route::get('booking/{booking}/selesai', [PenyelesaianSesiController::class, 'create'])->name('sesi.selesai.create');
+   Route::post('booking/{booking}/selesai', [PenyelesaianSesiController::class, 'store'])->name('sesi.selesai.store');
+   Route::get('pembayaran', [PsikologPembayaranController::class, 'index'])->name('pembayaran.index');
+   Route::get('pembayaran/{pembayaran}', [PsikologPembayaranController::class, 'show'])->name('pembayaran.show');
+   Route::patch('pembayaran/{pembayaran}/verifikasi', [PsikologPembayaranController::class, 'verifikasi'])->name('pembayaran.verifikasi');
 });
 
 Route::middleware(['auth', 'role:admin'])
@@ -71,3 +83,16 @@ Route::middleware(['auth', 'role:admin'])
     Route::patch('kategori-masalah/{kategori}/toggle', [\App\Http\Controllers\Admin\KategoriMasalahController::class, 'toggle'])
     ->name('kategori-masalah.toggle');
 });
+
+Route::middleware(['auth', 'role:klien'])->prefix('klien')->name('klien.')->group(function () {
+    Route::get('catatan-sesi', [KlienCatatanSesiController::class, 'index'])->name('catatan-sesi.index');
+    Route::get('catatan-sesi/{rekam}', [KlienCatatanSesiController::class, 'show'])->name('catatan-sesi.show');
+});
+
+Route::middleware(['auth', 'role:psikolog,klien'])
+    ->get('catatan-sesi/{rekam}/lampiran', CatatanSesiLampiranController::class)
+    ->name('catatan-sesi.lampiran');
+
+Route::middleware(['auth', 'role:psikolog,admin'])
+    ->get('laporan', [\App\Http\Controllers\LaporanController::class, 'index'])
+    ->name('laporan.index');

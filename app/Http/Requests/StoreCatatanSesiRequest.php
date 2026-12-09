@@ -4,6 +4,7 @@ namespace App\Http\Requests;
 
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
+use App\Models\User;
 use Illuminate\Validation\Rule;
 
 class StoreCatatanSesiRequest extends FormRequest
@@ -13,7 +14,12 @@ class StoreCatatanSesiRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return true;
+        return $this->user()?->hasRole(User::ROLE_PSIKOLOG) ?? false;
+    }
+
+    protected function prepareForValidation(): void
+    {
+        $this->merge(['catatan_teks' => trim((string) $this->input('catatan_teks'))]);
     }
 
     /**
@@ -23,13 +29,29 @@ class StoreCatatanSesiRequest extends FormRequest
      */
     public function rules(): array
     {
+        $rekam = $this->route('rekam');
+        $sudahDipakai = $rekam
+        ? $rekam->kategoriMasalah()->pluck('kategori_masalah.kategori_id')->all()
+        : [];
         return [
             'catatan_teks' => ['required', 'string', 'max:5000'],
             'is_berisiko' => ['nullable', 'boolean'],
             'status_rekam' => ['required', Rule::in(['draft', 'final'])],
             'kategori_id' => ['required', 'array', 'min:1'],
-            'kategori_id.*' => ['integer', 'distinct', Rule::exists('kategori_masalah', 'kategori_id')->where('is_aktif', true),],
+            'kategori_id.*' => [
+                'integer',
+                'distinct',
+                Rule::exists('kategori_masalah', 'kategori_id')->where(function ($query) use ($sudahDipakai) {
+                    $query->where(function ($q) use ($sudahDipakai) {
+                        $q->where('is_aktif', true);
+                        if (!empty($sudahDipakai)) {
+                            $q->orWhereIn('kategori_id', $sudahDipakai);
+                        }
+                    });
+                }),
+            ],
             'lampiran' => ['nullable', 'file', 'mimes:pdf,jpg,jpeg,png', 'max:2048'],
+            'hapus_lampiran' => ['nullable', 'boolean', 'prohibits:lampiran'],
         ];
     }
     public function messages(): array{
@@ -44,6 +66,7 @@ class StoreCatatanSesiRequest extends FormRequest
             'kategori_id.*.distinct' => 'Kategori tidak boleh dipilih dua kali.',
             'lampiran.mimes'         => 'Lampiran harus berformat PDF, JPG, atau PNG.',
             'lampiran.max'           => 'Ukuran lampiran maksimal 2 MB.',
+            'hapus_lampiran.prohibits' => 'Pilih salah satu: unggah lampiran baru atau hapus lampiran lama.',
         ];
     }
 }
