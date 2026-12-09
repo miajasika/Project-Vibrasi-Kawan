@@ -134,4 +134,39 @@ class CatatanSesiTest extends TestCase
             ->get(route('psikolog.catatan-sesi.create', $besok))
             ->assertForbidden();
     }
+
+    private function psikologLain(): User {
+        $asli = $this->user('psikolog@vibrasikawan.test');
+        $user = $asli->replicate();
+        $user->save();
+
+        $profil = $asli->psikolog->replicate();
+        $profil->user_id = $user->user_id;
+        $profil->save();
+
+        return $user->fresh();
+    }
+
+    public function test_psikolog_lain_tidak_bisa_mengakses_catatan_dan_klien_bukan_miliknya(): void
+    {
+        $rekam = RekamKlinis::firstOrFail();
+        $lain = $this->psikologLain();
+
+        $this->actingAs($lain)->get(route('psikolog.catatan-sesi.show', $rekam))->assertForbidden();
+        $this->actingAs($lain)->get(route('psikolog.catatan-sesi.edit', $rekam))->assertForbidden();
+        $this->actingAs($lain)->get(route('psikolog.catatan-sesi.update', $rekam), $this->payload())->assertForbidden();
+        $this->actingAs($lain)->get(route('catatan-sesi.lampiran', $rekam))->assertForbidden();
+        $this->actingAs($lain)->get(route('psikolog.klien.show', $rekam->booking->klien_id))->assertForbidden();
+    }
+
+    public function test_psikolog_lain_tidak_bisa_membuat_catatan_untuk_booking_orang_lain(): void
+    {
+        $booking = $this->bookingBolehDicatat();
+        $lain = $this->psikologLain();
+
+        $this->actingAs($lain)->get(route('psikolog.catatan-sesi.create', $booking))->assertForbidden();
+        $this->actingAs($lain)->get(route('psikolog.catatan-sesi.store', $booking), $this->payload())->assertForbidden();
+
+         $this->assertDatabaseMissing('rekam_klinis', ['booking_id' => $booking->booking_id]);
+    }
 }
