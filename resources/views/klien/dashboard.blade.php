@@ -36,6 +36,7 @@
                 : '-';
             $jamMulai = $jadwal?->jam_mulai ? \Illuminate\Support\Carbon::parse($jadwal->jam_mulai)->format('H:i') : '-';
             $jamSelesai = $jadwal?->jam_selesai ? \Illuminate\Support\Carbon::parse($jadwal->jam_selesai)->format('H:i') : '-';
+            $isOffline = strtolower((string) $booking->mode) === 'offline';
         @endphp
         <article class="vk-session-card">
             <div class="vk-session-top">
@@ -47,7 +48,8 @@
                     </div>
                 </div>
                 <span class="vk-session-mode">
-                    <i class="bi bi-camera-video"></i> {{ ucfirst($booking->mode ?? 'Sesi Konseling') }}
+                    <i class="bi {{ $isOffline ? 'bi-geo-alt' : 'bi-camera-video' }}"></i>
+                    {{ ucfirst($booking->mode ?? 'Sesi Konseling') }}
                 </span>
             </div>
             <div class="vk-session-detail">

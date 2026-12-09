@@ -15,6 +15,9 @@ use Illuminate\Support\Facades\Hash;
 class DatabaseSeeder extends Seeder
 {
 
+    /**
+     * Seed the application's database.
+     */
     public function run(): void
     {
         $this->call(RoleSeeder::class);
@@ -93,10 +96,8 @@ class DatabaseSeeder extends Seeder
                 'status' => 'selesai',
         ]);
         }
-       foreach ([3, 4, 5] as $hariKe) {
+        foreach ([3, 4, 5] as $hariKe) {
             $slot(today()->addDays($hariKe), '09:00:00', '10:00:00', 'tersedia');
         }
-
-        $this->call(PembayaranSeeder::class);
     }
 }
