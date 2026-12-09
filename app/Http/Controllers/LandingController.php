@@ -8,12 +8,12 @@ class LandingController extends Controller
 {
     public function index()
     {
-        $psikologList = Psikolog::with('user')
+        $psikologs = Psikolog::with('user')
             ->whereHas('user', fn ($q) => $q->where('is_aktif', true))
             ->orderBy('psikolog_id')
             ->limit(6)
             ->get();
 
-        return view('landing', compact('psikologList'));
+        return view('landing', compact('psikologs'));
     }
 }
