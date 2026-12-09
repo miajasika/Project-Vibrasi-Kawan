@@ -1,10 +1,11 @@
 @php
     $role = auth()->user()->role->nama ?? 'klien';
-    $menuKlien = [
-        ['route' => 'klien.dashboard', 'url' => route('klien.dashboard'), 'label' => 'Dashboard', 'icon' => 'bi-grid'],
-        ['route' => 'klien.cari-psikolog.index', 'url' => route('klien.cari-psikolog.index'), 'label' => 'Cari Psikolog', 'icon' => 'bi-search'],
-        ['route' => 'klien.riwayat-konseling.index', 'url' => route('klien.riwayat-konseling.index'), 'label' => 'Riwayat Konseling', 'icon' => 'bi-clock-history'],
-    ];
+   $menuKlien = [
+    ['route' => 'klien.dashboard', 'url' => route('klien.dashboard'), 'label' => 'Dashboard', 'icon' => 'bi-grid'],
+    ['route' => 'klien.cari-psikolog.index', 'url' => route('klien.cari-psikolog.index'), 'label' => 'Cari Psikolog', 'icon' => 'bi-search'],
+    ['route' => 'klien.catatan-sesi.index', 'url' => route('klien.catatan-sesi.index'), 'label' => 'Catatan Sesi', 'icon' => 'bi-journal-text'],
+    ['route' => 'klien.riwayat-konseling.index', 'url' => route('klien.riwayat-konseling.index'), 'label' => 'Riwayat Konseling', 'icon' => 'bi-clock-history'],
+];
     $menuPsikolog = [
         ['route' => 'psikolog.dashboard', 'url' => route('psikolog.dashboard'), 'label' => 'Dashboard', 'icon' => 'bi-grid'],
         ['route' => null, 'url' => '#', 'label' => 'Atur Jadwal', 'icon' => 'bi-calendar-plus'],
