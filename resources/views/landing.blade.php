@@ -8,7 +8,20 @@
     <nav class="vk-public-links">
         <a href="#layanan">Layanan</a><a href="#psikolog">Teman Psikolog</a><a href="#tentang">Tentang Kami</a><a href="#bantuan">Bantuan & FAQ</a>
     </nav>
-    <div class="vk-nav-actions"><a class="vk-btn vk-btn-soft" href="{{ route('login') }}">Masuk</a><a class="vk-btn vk-btn-primary" href="{{ route('register') }}">Daftar</a></div>
+    <div class="vk-nav-actions">
+        @auth
+            @php
+                $dashboardRoute = match (true) {
+                    auth()->user()->role && auth()->user()->hasRole('admin') => route('admin.dashboard'),
+                    auth()->user()->role && auth()->user()->hasRole('psikolog') => route('psikolog.dashboard'),
+                    default => route('klien.dashboard'),
+                };
+            @endphp
+            <a class="vk-btn vk-btn-primary" href="{{ $dashboardRoute }}">Dashboard</a>
+        @else
+            <a class="vk-btn vk-btn-soft" href="{{ route('login') }}">Masuk</a><a class="vk-btn vk-btn-primary" href="{{ route('register') }}">Daftar</a>
+        @endauth
+    </div>
 </header>
 
 <main class="vk-landing">
@@ -35,11 +48,43 @@
     </section>
 
     <section class="vk-psychologists" id="psikolog">
-        <div class="vk-section-heading"><div><h2>Psikolog Kami</h2><p>Temukan mitra dialog berlisensi yang sesuai dengan kebutuhan hatimu</p></div><a href="{{ route('register') }}">Lihat semua <i class="bi bi-arrow-right"></i></a></div>
+        @php
+            $isKlien = auth()->check() && auth()->user()->role && auth()->user()->hasRole('klien');
+            $isStaff = auth()->check() && auth()->user()->role && auth()->user()->hasRole('admin', 'psikolog');
+        @endphp
+        <div class="vk-section-heading">
+            <div>
+                <h2>Psikolog Kami</h2>
+                <p>Temukan mitra dialog berlisensi yang sesuai dengan kebutuhan hatimu</p>
+            </div>
+            @if (! $isStaff)
+                <a href="{{ $isKlien ? route('klien.cari-psikolog.index') : route('register') }}">Lihat semua <i class="bi bi-arrow-right"></i></a>
+            @endif
+        </div>
         <div class="vk-psychologist-grid">
-            @foreach ([['drg. Sarah Amanda, M.Psi., Psikolog','Online & Offline'],['Dimas Prasetyo, M.Psi., Psikolog','Online Video Call'],['Nadia Utami, M.Psi., Psikolog','Online & Offline'],['Reza Firmansyah, M.Psi., Psikolog','Online & Offline']] as $i => $person)
-                <article class="vk-psychologist-card"><span class="vk-avatar"><i class="bi bi-person"></i></span><div><strong>{{ $person[0] }}</strong><small>Format Konseling</small><small><i class="bi bi-camera-video"></i> {{ $person[1] }}</small></div><a class="vk-btn vk-btn-primary vk-btn-book" href="{{ route('register') }}">Booking <i class="bi bi-calendar-plus"></i></a></article>
-            @endforeach
+            @forelse ($psikologs as $psikolog)
+                <article class="vk-psychologist-card">
+                    <span class="vk-avatar" style="overflow: hidden;">
+                        @if ($psikolog->foto)
+                            <img src="{{ asset('storage/' . $psikolog->foto) }}" alt="{{ $psikolog->user->name ?? 'Psikolog' }}" style="width: 100%; height: 100%; object-fit: cover;">
+                        @else
+                            <i class="bi bi-person"></i>
+                        @endif
+                    </span>
+                    <div>
+                        <strong>{{ $psikolog->user->name ?? '-' }}</strong>
+                        <small>{{ $psikolog->spesialisasi }}</small>
+                        <small><i class="bi bi-patch-check"></i> SIPP: {{ $psikolog->no_sipp }}</small>
+                    </div>
+                    @if (! $isStaff)
+                        <a class="vk-btn vk-btn-primary vk-btn-book" href="{{ $isKlien ? route('klien.cari-psikolog.show', $psikolog) : route('register') }}">
+                            Booking <i class="bi bi-calendar-plus"></i>
+                        </a>
+                    @endif
+                </article>
+            @empty
+                <p class="text-muted">Belum ada psikolog aktif yang tersedia saat ini.</p>
+            @endforelse
         </div>
     </section>
 </main>

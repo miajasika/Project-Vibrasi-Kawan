@@ -9,7 +9,7 @@ class Pembayaran extends Model
 {
     use HasFactory;
 
-    public const TARIF_PER_JAM =175000;
+    public const TARIF_PER_JAM = 175000;
 
     public const STATUS_BELUM_DIBAYAR = 'belum_dibayar';
     public const STATUS_MENUNGGU_VERIFIKASI = 'menunggu_verifikasi';
@@ -21,7 +21,6 @@ class Pembayaran extends Model
 
     protected $fillable = [
         'booking_id',
-        'psikolog_id',
         'jumlah',
         'bukti_pembayaran',
         'status_pembayaran',
