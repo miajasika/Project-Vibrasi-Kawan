@@ -36,6 +36,7 @@ Route::middleware(['auth', 'role:klien'])->group(function () {
 
 Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::get('/admin/dashboard', [AdminDashboardController::class, 'index'])->name('admin.dashboard');
+    Route::resource('/admin/psikolog', \App\Http\Controllers\Admin\PsikologController::class)->names('admin.psikolog');
 });
 
 Route::middleware(['auth', 'role:psikolog'])->group(function () {
