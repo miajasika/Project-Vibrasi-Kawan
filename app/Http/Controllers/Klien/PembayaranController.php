@@ -53,11 +53,11 @@ class PembayaranController extends Controller
             return back()->with('error', 'Bukti pembayaran tidak dapat diunggah untuk status tagihan saat ini.');
         }
 
-        if ($pembayaran->bukti_pembayaran && Storage::disk('public')->exists($pembayaran->bukti_pembayaran)) {
-            Storage::disk('public')->delete($pembayaran->bukti_pembayaran);
+        if ($pembayaran->bukti_pembayaran && Storage::exists($pembayaran->bukti_pembayaran)) {
+            Storage::delete($pembayaran->bukti_pembayaran);
         }
 
-        $path = $request->file('bukti_pembayaran')->store('bukti-pembayaran', 'public');
+        $path = $request->file('bukti_pembayaran')->store('bukti-pembayaran');
 
         $pembayaran->update([
             'bukti_pembayaran' => $path,
@@ -70,6 +70,23 @@ class PembayaranController extends Controller
         return redirect()
             ->route('klien.pembayaran.show', $pembayaran)
             ->with('success', 'Bukti pembayaran berhasil diunggah dan sedang menunggu verifikasi psikolog.');
+    }
+
+    public function bukti(Pembayaran $pembayaran)
+    {
+        $pembayaran->loadMissing('booking.jadwalPraktik');
+        $user = Auth::user();
+
+        $isPemilikKlien = $user->klien && $pembayaran->booking?->klien_id === $user->klien->klien_id;
+        $isPsikologTerkait = $user->psikolog && $pembayaran->booking?->jadwalPraktik?->psikolog_id === $user->psikolog->psikolog_id;
+
+        abort_if(! $isPemilikKlien && ! $isPsikologTerkait, 403, 'Anda tidak memiliki akses ke bukti pembayaran ini.');
+
+        if (! $pembayaran->bukti_pembayaran || ! Storage::exists($pembayaran->bukti_pembayaran)) {
+            abort(404, 'File bukti pembayaran tidak ditemukan.');
+        }
+
+        return Storage::response($pembayaran->bukti_pembayaran);
     }
 
     private function pastikanMilikKlien(Pembayaran $pembayaran): void

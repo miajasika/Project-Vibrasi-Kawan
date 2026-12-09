@@ -9,6 +9,8 @@ class Pembayaran extends Model
 {
     use HasFactory;
 
+    public const TARIF_PER_JAM = 175000;
+
     public const STATUS_BELUM_DIBAYAR = 'belum_dibayar';
     public const STATUS_MENUNGGU_VERIFIKASI = 'menunggu_verifikasi';
     public const STATUS_LUNAS = 'lunas';

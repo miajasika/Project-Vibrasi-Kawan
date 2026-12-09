@@ -9,24 +9,10 @@
         <h1>Detail Pembayaran Klien</h1>
         <p>Periksa kesesuaian nominal dan bukti transfer sebelum menyetujui pembayaran.</p>
     </div>
-    <a href="{{ route('psikolog.pembayaran.index') }}" class="btn btn-outline-secondary rounded-pill px-3">
-        <i class="bi bi-arrow-left me-1"></i> Kembali
+    <a href="{{ route('psikolog.pembayaran.index') }}" class="vk-btn vk-btn-soft vk-heading-action">
+        <i class="bi bi-arrow-left"></i> Kembali
     </a>
 </div>
-
-@if (session('success'))
-    <div class="alert alert-success alert-dismissible fade show rounded-3" role="alert">
-        <i class="bi bi-check-circle me-1"></i> {{ session('success') }}
-        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-    </div>
-@endif
-
-@if (session('error'))
-    <div class="alert alert-danger alert-dismissible fade show rounded-3" role="alert">
-        <i class="bi bi-exclamation-circle me-1"></i> {{ session('error') }}
-        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-    </div>
-@endif
 
 <div class="row g-4">
     <div class="col-lg-6">
@@ -36,41 +22,43 @@
                     <h2>Rincian Sesi & Tagihan</h2>
                     <p>Data klien dan nominal yang harus dibayar</p>
                 </div>
-                @if ($pembayaran->status_pembayaran === 'belum_dibayar')
-                    <span class="badge bg-warning text-dark rounded-pill px-3 py-2">Belum Dibayar</span>
-                @elseif ($pembayaran->status_pembayaran === 'menunggu_verifikasi')
-                    <span class="vk-status-wait">Menunggu Verifikasi</span>
-                @elseif ($pembayaran->status_pembayaran === 'lunas')
-                    <span class="vk-status-done">Lunas</span>
-                @else
-                    <span class="badge bg-danger rounded-pill px-3 py-2">Ditolak</span>
-                @endif
+                <x-status-pembayaran :status="$pembayaran->status_pembayaran" />
             </div>
 
-            <table class="table table-borderless mb-0">
-                <tr>
-                    <td class="text-muted ps-0" style="width: 40%;">Nama Klien</td>
-                    <td class="fw-semibold">{{ $pembayaran->booking?->klien?->user?->name ?? '-' }}</td>
-                </tr>
-                <tr>
-                    <td class="text-muted ps-0">Tanggal Sesi</td>
-                    <td>{{ optional($pembayaran->booking?->jadwalPraktik?->tanggal)->format('d M Y') ?? '-' }}</td>
-                </tr>
-                <tr>
-                    <td class="text-muted ps-0">Waktu Sesi</td>
-                    <td>{{ $pembayaran->booking?->jadwalPraktik?->jam_mulai ?? '-' }} – {{ $pembayaran->booking?->jadwalPraktik?->jam_selesai ?? '-' }}</td>
-                </tr>
-                <tr>
-                    <td class="text-muted ps-0">Nominal Tagihan</td>
-                    <td class="fs-5 fw-bold text-primary">{{ numberToRupiah($pembayaran->jumlah) }}</td>
-                </tr>
-                @if ($pembayaran->diverifikasi_at)
+            <div class="table-responsive">
+                <table class="table table-borderless mb-0">
                     <tr>
-                        <td class="text-muted ps-0">Waktu Verifikasi</td>
-                        <td>{{ $pembayaran->diverifikasi_at->format('d M Y, H:i') }} WIB</td>
+                        <td class="text-muted ps-0" style="width: 40%;">Nama Klien</td>
+                        <td class="fw-semibold">{{ $pembayaran->booking?->klien?->user?->name ?? '-' }}</td>
                     </tr>
-                @endif
-            </table>
+                    <tr>
+                        <td class="text-muted ps-0">Tanggal Sesi</td>
+                        <td>
+                            {{ $pembayaran->booking?->jadwalPraktik?->tanggal
+                                ? \Illuminate\Support\Carbon::parse($pembayaran->booking->jadwalPraktik->tanggal)->locale('id')->translatedFormat('l, d F Y')
+                                : '-' }}
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="text-muted ps-0">Waktu Sesi</td>
+                        <td>
+                            {{ $pembayaran->booking?->jadwalPraktik?->jam_mulai ? \Illuminate\Support\Carbon::parse($pembayaran->booking->jadwalPraktik->jam_mulai)->format('H:i') : '-' }}
+                            –
+                            {{ $pembayaran->booking?->jadwalPraktik?->jam_selesai ? \Illuminate\Support\Carbon::parse($pembayaran->booking->jadwalPraktik->jam_selesai)->format('H:i') . ' WIB' : '-' }}
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="text-muted ps-0">Nominal Tagihan</td>
+                        <td class="fs-5 fw-bold text-primary">{{ numberToRupiah($pembayaran->jumlah) }}</td>
+                    </tr>
+                    @if ($pembayaran->diverifikasi_at)
+                        <tr>
+                            <td class="text-muted ps-0">Waktu Verifikasi</td>
+                            <td>{{ $pembayaran->diverifikasi_at->locale('id')->translatedFormat('d F Y, H:i') }} WIB</td>
+                        </tr>
+                    @endif
+                </table>
+            </div>
 
             @if ($pembayaran->status_pembayaran === 'ditolak' && $pembayaran->alasan_penolakan)
                 <div class="alert alert-danger mt-3 mb-0 rounded-3">
@@ -94,12 +82,12 @@
                 <div class="mb-4">
                     <p class="text-muted small mb-2">File bukti transfer klien (klik untuk memperbesar):</p>
                     @if (\Illuminate\Support\Str::endsWith(strtolower($pembayaran->bukti_pembayaran), '.pdf'))
-                        <a href="{{ asset('storage/' . $pembayaran->bukti_pembayaran) }}" target="_blank" class="btn btn-outline-primary rounded-pill">
-                            <i class="bi bi-file-earmark-pdf me-1"></i> Buka Bukti Pembayaran (PDF)
+                        <a href="{{ route('pembayaran.bukti', $pembayaran) }}" target="_blank" class="vk-btn vk-btn-soft">
+                            <i class="bi bi-file-earmark-pdf"></i> Buka Bukti Pembayaran (PDF)
                         </a>
                     @else
-                        <a href="{{ asset('storage/' . $pembayaran->bukti_pembayaran) }}" target="_blank">
-                            <img src="{{ asset('storage/' . $pembayaran->bukti_pembayaran) }}" alt="Bukti Pembayaran" class="img-fluid rounded-3 border" style="max-height: 280px;">
+                        <a href="{{ route('pembayaran.bukti', $pembayaran) }}" target="_blank">
+                            <img src="{{ route('pembayaran.bukti', $pembayaran) }}" alt="Bukti Pembayaran" class="img-fluid rounded-3 border" style="max-height: 280px;">
                         </a>
                     @endif
                 </div>
@@ -131,7 +119,7 @@
                             </div>
                         </div>
                         @error('aksi')
-                            <div class="text-danger small mt-1">{{ $message }}</div>
+                            <div class="vk-error text-danger small mt-1">{{ $message }}</div>
                         @enderror
                     </div>
 
@@ -145,31 +133,35 @@
                             placeholder="Contoh: Nominal transfer tidak sesuai atau bukti gambar buram."
                         >{{ old('alasan_penolakan') }}</textarea>
                         @error('alasan_penolakan')
-                            <div class="invalid-feedback">{{ $message }}</div>
+                            <div class="vk-error text-danger small mt-1">{{ $message }}</div>
                         @enderror
                     </div>
 
-                    <button type="submit" class="btn btn-primary rounded-pill px-4">
-                        <i class="bi bi-check2-circle me-1"></i> Simpan Verifikasi
+                    <button type="submit" class="vk-btn vk-btn-primary">
+                        <i class="bi bi-check2-circle"></i> Simpan Verifikasi
                     </button>
                 </form>
-
-                <script>
-                    document.addEventListener('DOMContentLoaded', function () {
-                        const radioSetujui = document.getElementById('aksiSetujui');
-                        const radioTolak = document.getElementById('aksiTolak');
-                        const blokAlasan = document.getElementById('blokAlasanPenolakan');
-
-                        function toggleAlasan() {
-                            blokAlasan.style.display = radioTolak.checked ? 'block' : 'none';
-                        }
-
-                        radioSetujui.addEventListener('change', toggleAlasan);
-                        radioTolak.addEventListener('change', toggleAlasan);
-                    });
-                </script>
             @endif
         </section>
     </div>
 </div>
 @endsection
+
+@push('scripts')
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const radioSetujui = document.getElementById('aksiSetujui');
+        const radioTolak = document.getElementById('aksiTolak');
+        const blokAlasan = document.getElementById('blokAlasanPenolakan');
+
+        if (!radioSetujui || !radioTolak || !blokAlasan) return;
+
+        function toggleAlasan() {
+            blokAlasan.style.display = radioTolak.checked ? 'block' : 'none';
+        }
+
+        radioSetujui.addEventListener('change', toggleAlasan);
+        radioTolak.addEventListener('change', toggleAlasan);
+    });
+</script>
+@endpush

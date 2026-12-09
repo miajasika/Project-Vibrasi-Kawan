@@ -32,20 +32,6 @@
     />
 </div>
 
-@if (session('success'))
-    <div class="alert alert-success alert-dismissible fade show rounded-3" role="alert">
-        <i class="bi bi-check-circle me-1"></i> {{ session('success') }}
-        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-    </div>
-@endif
-
-@if (session('error'))
-    <div class="alert alert-danger alert-dismissible fade show rounded-3" role="alert">
-        <i class="bi bi-exclamation-circle me-1"></i> {{ session('error') }}
-        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-    </div>
-@endif
-
 <section class="vk-panel">
     <div class="vk-panel-heading">
         <div>
@@ -67,23 +53,17 @@
             <div>
                 <strong>{{ $item->booking?->klien?->user?->name ?? 'Klien' }}</strong>
                 <small>
-                    {{ optional($item->booking?->jadwalPraktik?->tanggal)->format('d M Y') ?? '-' }}
-                    · {{ $item->booking?->jadwalPraktik?->jam_mulai ?? '-' }}
+                    {{ $item->booking?->jadwalPraktik?->tanggal
+                        ? \Illuminate\Support\Carbon::parse($item->booking->jadwalPraktik->tanggal)->locale('id')->translatedFormat('l, d F Y')
+                        : '-' }}
+                    · {{ $item->booking?->jadwalPraktik?->jam_mulai ? \Illuminate\Support\Carbon::parse($item->booking->jadwalPraktik->jam_mulai)->format('H:i') . ' WIB' : '-' }}
                     · <strong class="text-dark">{{ numberToRupiah($item->jumlah) }}</strong>
                 </small>
             </div>
             <div class="d-flex align-items-center gap-2 ms-auto">
-                @if ($item->status_pembayaran === 'belum_dibayar')
-                    <span class="badge bg-warning text-dark rounded-pill px-3 py-2">Belum Dibayar</span>
-                @elseif ($item->status_pembayaran === 'menunggu_verifikasi')
-                    <span class="vk-status-wait">Menunggu Verifikasi</span>
-                @elseif ($item->status_pembayaran === 'lunas')
-                    <span class="vk-status-done">Lunas</span>
-                @else
-                    <span class="badge bg-danger rounded-pill px-3 py-2">Ditolak</span>
-                @endif
+                <x-status-pembayaran :status="$item->status_pembayaran" />
 
-                <a href="{{ route('psikolog.pembayaran.show', $item) }}" class="btn btn-sm {{ $item->status_pembayaran === 'menunggu_verifikasi' ? 'btn-primary' : 'btn-outline-primary' }} rounded-pill px-3">
+                <a href="{{ route('psikolog.pembayaran.show', $item) }}" class="vk-btn {{ $item->status_pembayaran === 'menunggu_verifikasi' ? 'vk-btn-primary' : 'vk-btn-soft' }}">
                     {{ $item->status_pembayaran === 'menunggu_verifikasi' ? 'Verifikasi' : 'Detail' }}
                 </a>
             </div>

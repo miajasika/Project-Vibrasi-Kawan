@@ -1,16 +1,16 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-Use App\Http\Controllers\Auth\LoginController;
-Use App\Http\Controllers\Auth\RegisterController;
+use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\Klien\DashboardController as KlienDashboardController;
 use App\Http\Controllers\Klien\BookingController;
 use App\Http\Controllers\Klien\CariPsikologController;
 use App\Http\Controllers\Klien\RiwayatKonselingController;
-Use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
-Use App\Http\Controllers\Psikolog\DashboardController as PsikologDashboardController;
-use App\Http\Controllers\Psikolog\PenyelesaianSesiController;
 use App\Http\Controllers\Klien\PembayaranController as KlienPembayaranController;
+use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
+use App\Http\Controllers\Psikolog\DashboardController as PsikologDashboardController;
+use App\Http\Controllers\Psikolog\PenyelesaianSesiController;
 use App\Http\Controllers\Psikolog\PembayaranController as PsikologPembayaranController;
 
 Route::get('/', function () {
@@ -27,6 +27,10 @@ Route::middleware('guest')->group(function () {
 
 Route::post('/logout', [LoginController::class, 'logout'])
     ->name('logout')
+    ->middleware('auth');
+
+Route::get('/pembayaran/{pembayaran}/bukti', [KlienPembayaranController::class, 'bukti'])
+    ->name('pembayaran.bukti')
     ->middleware('auth');
 
 Route::middleware(['auth', 'role:klien'])->group(function () {
@@ -54,12 +58,12 @@ Route::middleware(['auth', 'role:psikolog'])->group(function () {
 });
 
 Route::middleware(['auth', 'role:admin'])
-->prefix('admin')
-->name('admin.')
-->group(function() {
-    Route::resource('kategori-masalah', \App\Http\Controllers\Admin\KategoriMasalahController::class)
-    ->parameters(['kategori-masalah'=> 'kategori'])
-    ->except(['create', 'show']);
-    Route::patch('kategori-masalah/{kategori}/toggle', [\App\Http\Controllers\Admin\KategoriMasalahController::class, 'toggle'])
-    ->name('kategori-masalah.toggle');
-});
+    ->prefix('admin')
+    ->name('admin.')
+    ->group(function () {
+        Route::resource('kategori-masalah', \App\Http\Controllers\Admin\KategoriMasalahController::class)
+            ->parameters(['kategori-masalah' => 'kategori'])
+            ->except(['create', 'show']);
+        Route::patch('kategori-masalah/{kategori}/toggle', [\App\Http\Controllers\Admin\KategoriMasalahController::class, 'toggle'])
+            ->name('kategori-masalah.toggle');
+    });

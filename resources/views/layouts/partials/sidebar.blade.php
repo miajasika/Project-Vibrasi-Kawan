@@ -1,10 +1,10 @@
 @php
     $role = auth()->user()->role->nama ?? 'klien';
     $menuKlien = [
-        ['route' => 'klien.dashboard', 'label' => 'Dashboard', 'icon' => 'bi-grid'],
-        ['route' => 'klien.cari-psikolog.index', 'label' => 'Cari Psikolog', 'icon' => 'bi-search'],
-        ['route' => 'klien.riwayat-konseling.index', 'label' => 'Riwayat Konseling', 'icon' => 'bi-clock-history'],
-        ['route' => 'klien.pembayaran.index', 'label' => 'Pembayaran', 'icon' => 'bi-credit-card'],
+        ['route' => 'klien.dashboard', 'active' => 'klien.dashboard', 'label' => 'Dashboard', 'icon' => 'bi-grid'],
+        ['route' => 'klien.cari-psikolog.index', 'active' => 'klien.cari-psikolog.*', 'label' => 'Cari Psikolog', 'icon' => 'bi-search'],
+        ['route' => 'klien.riwayat-konseling.index', 'active' => 'klien.riwayat-konseling.*', 'label' => 'Riwayat Konseling', 'icon' => 'bi-clock-history'],
+        ['route' => 'klien.pembayaran.index', 'active' => 'klien.pembayaran.*', 'label' => 'Pembayaran', 'icon' => 'bi-credit-card'],
     ];
 @endphp
 <aside class="app-sidebar vk-sidebar" data-bs-theme="light">
@@ -20,7 +20,7 @@
                 @if ($role === 'klien')
                     @foreach ($menuKlien as $item)
                         <li class="nav-item">
-                            <a href="{{ route($item['route']) }}" class="nav-link {{ request()->routeIs($item['route']) ? 'active' : '' }}">
+                            <a href="{{ route($item['route']) }}" class="nav-link {{ request()->routeIs($item['active']) ? 'active' : '' }}">
                                 <i class="nav-icon bi {{ $item['icon'] }}"></i><p>{{ $item['label'] }}</p>
                             </a>
                         </li>
@@ -28,10 +28,10 @@
                 @elseif ($role === 'psikolog')
                     <li class="nav-item"><a href="{{ route('psikolog.dashboard') }}" class="nav-link {{ request()->routeIs('psikolog.dashboard') ? 'active' : '' }}"><i class="nav-icon bi bi-grid"></i><p>Dashboard</p></a></li>
                     <li class="nav-item">
-        <a href="{{ route('psikolog.pembayaran.index') }}" class="nav-link {{ request()->routeIs('psikolog.pembayaran.*') ? 'active' : '' }}">
-            <i class="nav-icon bi bi-wallet2"></i><p>Pembayaran</p>
-        </a>
-    </li>
+                        <a href="{{ route('psikolog.pembayaran.index') }}" class="nav-link {{ request()->routeIs('psikolog.pembayaran.*') ? 'active' : '' }}">
+                            <i class="nav-icon bi bi-wallet2"></i><p>Pembayaran</p>
+                        </a>
+                    </li>
                 @else
                     <li class="nav-item"><a href="{{ route('admin.dashboard') }}" class="nav-link {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}"><i class="nav-icon bi bi-grid"></i><p>Dashboard</p></a></li>
                 @endif

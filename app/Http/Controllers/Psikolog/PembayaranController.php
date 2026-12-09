@@ -7,6 +7,7 @@ use App\Http\Requests\Psikolog\VerifikasiPembayaranRequest;
 use App\Models\Pembayaran;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 
 class PembayaranController extends Controller
 {
@@ -55,19 +56,32 @@ class PembayaranController extends Controller
     {
         $this->pastikanMilikPsikolog($pembayaran);
 
-        if ($pembayaran->status_pembayaran !== Pembayaran::STATUS_MENUNGGU_VERIFIKASI) {
-            return back()->with('error', 'Hanya pembayaran berstatus menunggu verifikasi yang dapat diproses.');
-        }
-
         $psikologId = Auth::user()->psikolog->psikolog_id;
         $isSetuju = $request->validated('aksi') === 'setujui';
+        $alasanPenolakan = $isSetuju ? null : $request->validated('alasan_penolakan');
 
-        $pembayaran->update([
-            'status_pembayaran' => $isSetuju ? Pembayaran::STATUS_LUNAS : Pembayaran::STATUS_DITOLAK,
-            'alasan_penolakan' => $isSetuju ? null : $request->validated('alasan_penolakan'),
-            'diverifikasi_oleh' => $psikologId,
-            'diverifikasi_at' => now(),
-        ]);
+        $berhasil = DB::transaction(function () use ($pembayaran, $psikologId, $isSetuju, $alasanPenolakan) {
+            $lockedPembayaran = Pembayaran::where('pembayaran_id', $pembayaran->pembayaran_id)
+                ->lockForUpdate()
+                ->firstOrFail();
+
+            if ($lockedPembayaran->status_pembayaran !== Pembayaran::STATUS_MENUNGGU_VERIFIKASI) {
+                return false;
+            }
+
+            $lockedPembayaran->update([
+                'status_pembayaran' => $isSetuju ? Pembayaran::STATUS_LUNAS : Pembayaran::STATUS_DITOLAK,
+                'alasan_penolakan' => $alasanPenolakan,
+                'diverifikasi_oleh' => $psikologId,
+                'diverifikasi_at' => now(),
+            ]);
+
+            return true;
+        });
+
+        if (! $berhasil) {
+            return back()->with('error', 'Hanya pembayaran berstatus menunggu verifikasi yang dapat diproses.');
+        }
 
         $pesan = $isSetuju
             ? 'Pembayaran berhasil diverifikasi dan dinyatakan lunas.'
