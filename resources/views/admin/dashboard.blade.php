@@ -13,16 +13,16 @@
 
 <div class="vk-stat-grid">
     <x-card
-        title="Total Klien"
-        :value="$jumlahKlien ?? 0"
-        subtitle="Akun klien terdaftar"
-        icon="bi-people"
+        title="Jadwal Hari Ini"
+        :value="isset($sesiHariIni) ? $sesiHariIni->count() : 0"
+        subtitle="Sesi terjadwal hari ini"
+        icon="bi-calendar-check"
     />
     <x-card
-        title="Total Psikolog"
-        :value="$jumlahPsikolog ?? 0"
-        subtitle="Psikolog aktif"
-        icon="bi-person-badge"
+        title="Permintaan Baru"
+        :value="isset($permintaanBaru) ? $permintaanBaru->count() : 0"
+        subtitle="Menunggu konfirmasi"
+        icon="bi-inbox"
     />
 </div>
 

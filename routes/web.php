@@ -16,6 +16,7 @@ use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Admin\KlienController;
 use App\Http\Controllers\Psikolog\DashboardController as PsikologDashboardController;
 use App\Http\Controllers\Psikolog\JadwalPraktikController;
+use App\Http\Controllers\Psikolog\PenyelesaianSesiController;
 
 Route::get('/', [LandingController::class, 'index'])->name('landing');
 
@@ -58,6 +59,11 @@ Route::middleware(['auth', 'role:psikolog'])->prefix('psikolog')->name('psikolog
     Route::resource('jadwal', JadwalPraktikController::class)
         ->names('jadwal')
         ->except(['show', 'create']);
+});
+
+Route::middleware(['auth', 'role:psikolog'])->group(function () {
+    Route::get('/psikolog/booking/{booking}/selesai', [PenyelesaianSesiController::class, 'create'])->name('psikolog.sesi.selesai.create');
+    Route::post('/psikolog/booking/{booking}/selesai', [PenyelesaianSesiController::class, 'store'])->name('psikolog.sesi.selesai.store');
 });
 
 Route::middleware(['auth', 'role:klien'])->prefix('klien')->name('klien.')->group(function () {
