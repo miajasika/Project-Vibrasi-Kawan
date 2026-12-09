@@ -20,6 +20,8 @@ class RekamKlinis extends Model{
     ];
     protected $casts = ['is_berisiko' => 'boolean',];
 
+    protected $casts = ['is_berisiko' => 'boolean'];
+
     function booking(){
         return $this->belongsTo(Booking::class, 'booking_id','booking_id');
     }

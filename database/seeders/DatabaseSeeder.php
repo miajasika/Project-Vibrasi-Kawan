@@ -99,5 +99,7 @@ class DatabaseSeeder extends Seeder
         foreach ([3, 4, 5] as $hariKe) {
             $slot(today()->addDays($hariKe), '09:00:00', '10:00:00', 'tersedia');
         }
+
+        $this->call(RekamKlinisSeeder::class);
     }
 }
