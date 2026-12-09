@@ -39,7 +39,7 @@ class PenyelesaianSesiController extends Controller
         }
 
         $durasiMenit = (int) $request->validated('durasi_menit');
-        $jumlahTagihan = (int) round(($durasiMenit / 60) * 175000);
+        $jumlahTagihan = (int) round(($durasiMenit / 60) * Pembayaran::TARIF_PER_JAM);
 
         DB::transaction(function () use ($booking, $durasiMenit, $jumlahTagihan) {
             $lockedBooking = Booking::with('jadwalPraktik')
@@ -59,7 +59,6 @@ class PenyelesaianSesiController extends Controller
 
             Pembayaran::create([
                 'booking_id' => $lockedBooking->booking_id,
-                'psikolog_id' => $lockedBooking->jadwalPraktik->psikolog_id,
                 'jumlah' => $jumlahTagihan,
                 'status_pembayaran' => Pembayaran::STATUS_BELUM_DIBAYAR,
             ]);

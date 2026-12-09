@@ -3,7 +3,6 @@
 namespace App\Http\Requests\Psikolog;
 
 use Illuminate\Foundation\Http\FormRequest;
-use Override;
 
 class SelesaikanSesiRequest extends FormRequest
 {
@@ -20,7 +19,6 @@ class SelesaikanSesiRequest extends FormRequest
         ];
     }
 
-    #[Override]
     public function messages(): array
     {
         return [
