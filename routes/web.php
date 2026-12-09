@@ -46,6 +46,7 @@ Route::middleware(['auth', 'role:psikolog'])->group(function () {
     Route::get('/psikolog/dashboard', [PsikologDashboardController::class, 'index'])->name('psikolog.dashboard');
 });
 
+<<<<<<< HEAD
 Route::middleware(['auth', 'role:psikolog'])->prefix('psikolog')->name('psikolog.')->group(function () {
     Route::get('klien-saya', [KlienSayaController::class, 'index'])->name('klien.index');
     Route::get('klien-saya/{klien}', [KlienSayaController::class, 'show'])->name('klien.show');
@@ -65,3 +66,15 @@ Route::middleware(['auth', 'role:klien'])->prefix('klien')->name('klien.')->grou
 Route::middleware(['auth', 'role:psikolog,klien'])
     ->get('catatan-sesi/{rekam}/lampiran', CatatanSesiLampiranController::class)
     ->name('catatan-sesi.lampiran');
+=======
+Route::middleware(['auth', 'role:admin'])
+->prefix('admin')
+->name('admin.')
+->group(function() {
+    Route::resource('kategori-masalah', \App\Http\Controllers\Admin\KategoriMasalahController::class)
+    ->parameters(['kategori-masalah'=> 'kategori'])
+    ->except(['create', 'show']);
+    Route::patch('kategori-masalah/{kategori}/toggle', [\App\Http\Controllers\Admin\KategoriMasalahController::class, 'toggle'])
+    ->name('kategori-masalah.toggle');
+});
+>>>>>>> origin/main

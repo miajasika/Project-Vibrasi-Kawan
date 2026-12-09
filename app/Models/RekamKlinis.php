@@ -18,6 +18,7 @@ class RekamKlinis extends Model{
         'is_berisiko',
         'status_rekam',
     ];
+    protected $casts = ['is_berisiko' => 'boolean',];
 
     protected $casts = ['is_berisiko' => 'boolean'];
 
