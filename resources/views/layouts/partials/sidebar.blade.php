@@ -10,14 +10,14 @@ $role = auth()->user()?->role?->nama ?? 'klien';
     $menuPsikolog = [
         ['route' => 'psikolog.dashboard', 'active' => 'psikolog.dashboard', 'url' => route('psikolog.dashboard'), 'label' => 'Dashboard', 'icon' => 'bi-grid'],
         ['route' => 'psikolog.jadwal.index', 'active' => 'psikolog.jadwal.*', 'url' => route('psikolog.jadwal.index'), 'label' => 'Atur Jadwal', 'icon' => 'bi-calendar-plus'],
-        ['route' => null, 'active' => null, 'url' => '#', 'label' => 'Klien Saya', 'icon' => 'bi-people'],
+        ['route' => 'psikolog.klien.index', 'active' => 'psikolog.klien.*', 'url' => route('psikolog.klien.index'), 'label' => 'Klien Saya', 'icon' => 'bi-people'],
         ['route' => 'psikolog.pembayaran.index', 'active' => 'psikolog.pembayaran.*', 'url' => route('psikolog.pembayaran.index'), 'label' => 'Pembayaran', 'icon' => 'bi-wallet2'],
         ['route' => 'laporan.index', 'active' => 'laporan.*', 'url' => route('laporan.index'), 'label' => 'Laporan', 'icon' => 'bi-bar-chart-line'],
     ];
     $menuAdmin = [
         ['route' => 'admin.dashboard', 'active' => 'admin.dashboard', 'url' => route('admin.dashboard'), 'label' => 'Dashboard', 'icon' => 'bi-grid'],
         ['route' => 'admin.psikolog.index', 'active' => 'admin.psikolog.*', 'url' => route('admin.psikolog.index'), 'label' => 'Kelola Psikolog', 'icon' => 'bi-person-badge'],
-        ['route' => null, 'active' => null, 'url' => '#', 'label' => 'Kelola Klien', 'icon' => 'bi-people'],
+        ['route' => 'admin.klien.index', 'active' => 'admin.klien.*', 'url' => route('admin.klien.index'), 'label' => 'Kelola Klien', 'icon' => 'bi-people'],
         ['route' => 'admin.kategori-masalah.index', 'active' => 'admin.kategori-masalah.*', 'url' => route('admin.kategori-masalah.index'), 'label' => 'Kategori Masalah', 'icon' => 'bi-tags'],
         ['route' => 'laporan.index', 'active' => 'laporan.*', 'url' => route('laporan.index'), 'label' => 'Laporan', 'icon' => 'bi-bar-chart-line'],
     ];
