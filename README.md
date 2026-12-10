@@ -27,7 +27,7 @@ Dikembangkan oleh mahasiswa Prodi D4 Teknik Informatika, Fakultas Vokasi, Univer
 |---|---|---|---|---|---|
 | Mia Jasika | 434251032 | Anggota 1 | M1 Jadwal Praktik | T1 Booking Sesi, T2 Konfirmasi Booking | Repository dan branch, autentikasi, RBAC (tabel `roles`, middleware), seeder akun, riwayat konseling klien, README |
 | Ratna Aulia | 434251028 | Anggota 2 | M2 Psikolog | T3 Penyelesaian Sesi + Tagihan, T4 Pembayaran | Layout Blade, halaman Guest, dashboard tiap role |
-| Hanifah Salzabila | 434251029 | Anggota 3 | M3 Kategori Masalah | T5 Catatan Sesi (Rekam Klinis) | Pengujian otomatis, laporan Query Builder, ERD |
+| Hanifah Salzabila | 434251029 | Anggota 3 | M3 Kategori Masalah | T5 Catatan Sesi (Rekam Klinis) | Pengujian otomatis, laporan Query Builder, ERD, Docker |
 
 ## Teknologi
 
@@ -106,4 +106,18 @@ Relasi: Psikolog `hasMany` Jadwal Praktik; Rekam Klinis `belongsToMany` Kategori
 
 ## Catatan
 
-Fitur yang tidak dikerjakan pada versi ini: login Google, lupa password, edit profil, REST API, grafik tren interaktif, dan Docker.
+Fitur yang tidak dikerjakan pada versi ini: login Google, lupa password, edit profil, REST API, grafik tren interaktif.
+
+## Menjalankan dengan Docker
+
+Prasyarat: Docker Desktop (status *Engine running*).
+
+```bash
+cp .env.example .env        # isi DB_PASSWORD dan APP_KEY
+docker compose up --build
+docker compose exec app php artisan db:seed --force
+```
+
+Buka **http://localhost:8000**, lalu login memakai akun pada bagian Akun Seeder.
+
+Perintah lain: `docker compose down` (matikan), `docker compose exec app php artisan test` (jalankan tes).
