@@ -19,12 +19,13 @@ use App\Http\Controllers\Psikolog\DashboardController as PsikologDashboardContro
 use App\Http\Controllers\Psikolog\JadwalPraktikController;
 use App\Http\Controllers\Psikolog\PenyelesaianSesiController;
 use App\Http\Controllers\Psikolog\PembayaranController as PsikologPembayaranController;
+use App\Http\Controllers\Psikolog\KonfirmasiBookingController;
 
 Route::get('/', [LandingController::class, 'index'])->name('landing');
 
 Route::middleware('guest')->group(function () {
     Route::get('/login', [LoginController::class, 'showLogin'])->name('login');
-    Route::post('/login', [LoginController::class, 'authenticate'])->name('login.attempt');
+    Route::post('/login', [LoginController::class, 'authenticate'])->name('login.attempt')->middleware('throttle:5,1');
 
     Route::get('/register', [RegisterController::class, 'showRegisterForm'])->name('register');
     Route::post('/register', [RegisterController::class, 'register'])->name('register.store');
@@ -44,6 +45,7 @@ Route::middleware(['auth', 'role:klien'])->group(function () {
     Route::get('/klien/cari-psikolog/{psikolog}', [CariPsikologController::class, 'show'])->name('klien.cari-psikolog.show');
     Route::post('/klien/booking', [BookingController::class, 'store'])->name('klien.booking.store');
     Route::get('/klien/riwayat-konseling', [RiwayatKonselingController::class, 'index'])->name('klien.riwayat-konseling.index');
+    Route::get('/klien/riwayat-konseling/{booking}', [RiwayatKonselingController::class, 'show'])->name('klien.riwayat-konseling.show');
     Route::get('/klien/pembayaran', [KlienPembayaranController::class, 'index'])->name('klien.pembayaran.index');
     Route::get('/klien/pembayaran/{pembayaran}', [KlienPembayaranController::class, 'show'])->name('klien.pembayaran.show');
     Route::post('/klien/pembayaran/{pembayaran}/upload-bukti', [KlienPembayaranController::class, 'uploadBukti'])->name('klien.pembayaran.upload-bukti');
@@ -65,11 +67,11 @@ Route::middleware(['auth', 'role:psikolog'])->prefix('psikolog')->name('psikolog
     Route::get('catatan-sesi/{rekam}', [PsikologCatatanSesiController::class, 'show'])->name('catatan-sesi.show');
     Route::get('catatan-sesi/{rekam}/edit', [PsikologCatatanSesiController::class, 'edit'])->name('catatan-sesi.edit');
     Route::put('catatan-sesi/{rekam}', [PsikologCatatanSesiController::class, 'update'])->name('catatan-sesi.update');
-    Route::resource('jadwal', JadwalPraktikController::class)
-        ->names('jadwal')
-        ->except(['show', 'create']);
+    Route::resource('jadwal', JadwalPraktikController::class)->names('jadwal')->except(['show', 'create']);
     Route::get('booking/{booking}/selesai', [PenyelesaianSesiController::class, 'create'])->name('sesi.selesai.create');
     Route::post('booking/{booking}/selesai', [PenyelesaianSesiController::class, 'store'])->name('sesi.selesai.store');
+    Route::patch('booking/{booking}/terima', [KonfirmasiBookingController::class, 'terima'])->name('booking.terima');
+    Route::patch('booking/{booking}/tolak', [KonfirmasiBookingController::class, 'tolak'])->name('booking.tolak');
     Route::get('pembayaran', [PsikologPembayaranController::class, 'index'])->name('pembayaran.index');
     Route::get('pembayaran/{pembayaran}', [PsikologPembayaranController::class, 'show'])->name('pembayaran.show');
     Route::patch('pembayaran/{pembayaran}/verifikasi', [PsikologPembayaranController::class, 'verifikasi'])->name('pembayaran.verifikasi');

@@ -100,6 +100,7 @@ class DatabaseSeeder extends Seeder
             $slot(today()->addDays($hariKe), '09:00:00', '10:00:00', 'tersedia');
         }
 
+        $this->call(PembayaranSeeder::class);
         $this->call(RekamKlinisSeeder::class);
     }
 }

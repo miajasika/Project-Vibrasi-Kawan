@@ -47,7 +47,7 @@
                             {{ substr($b->jadwalPraktik->jam_mulai, 0, 5) }}–{{ substr($b->jadwalPraktik->jam_selesai, 0, 5) }} WIB
                         </small>
                     </td>
-                    <td>{{ $b->jadwalPraktik->psikolog->user->nama }}</td>
+                    <td>{{ $b->jadwalPraktik->psikolog->user->name }}</td>
                     <td>{{ ucfirst($b->mode) }}</td>
                     <td><span class="{{ $badge }}">{{ ucfirst(str_replace('_', ' ', $b->status)) }}</span></td>
                     <td class="text-end">

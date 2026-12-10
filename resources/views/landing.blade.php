@@ -1,6 +1,6 @@
 @extends('layouts.guest')
 
-@section('title', 'Konseling yang Mudah Diakses')
+@section('title', 'Beranda')
 
 @section('content')
 <header class="vk-public-nav">

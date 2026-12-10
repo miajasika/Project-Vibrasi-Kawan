@@ -52,13 +52,24 @@
                     {{ ucfirst($booking->mode ?? 'Sesi Konseling') }}
                 </span>
             </div>
-            <div class="vk-session-detail">
-                <div>
-                    <strong><i class="bi bi-calendar-event"></i> {{ $tanggal }}</strong>
-                    <span class="vk-dot">•</span>
-                    <span>{{ $jamMulai }} - {{ $jamSelesai }} WIB</span>
+                <div class="vk-session-detail">
+                    <div>
+                        <strong><i class="bi bi-calendar-event"></i> {{ $tanggal }}</strong>
+                        <span class="vk-dot">•</span>
+                        <span>{{ $jamMulai }} - {{ $jamSelesai }} WIB</span>
+                    </div>
+
+                    @if ($isOffline)
+                        <span><i class="bi bi-geo-alt"></i> {{ $booking->lokasi ?: 'Lokasi menyusul' }}</span>
+                    @elseif ($booking->link_meet)
+                        <a href="{{ $booking->link_meet }}" target="_blank" rel="noopener noreferrer"
+                        class="vk-btn vk-btn-primary">
+                            <i class="bi bi-camera-video"></i> Gabung Google Meet
+                        </a>
+                    @else
+                        <span class="vk-status-wait">Link Meet belum tersedia</span>
+                    @endif
                 </div>
-            </div>
         </article>
     @empty
         <div class="vk-empty-state">

@@ -25,7 +25,7 @@ class TolakBookingRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'alasan_penolakan'=> ['required', 'string', 'max:500']
+            'alasan_penolakan'=> ['required', 'string', 'max:500', 'min:5'],
         ];
     }
 

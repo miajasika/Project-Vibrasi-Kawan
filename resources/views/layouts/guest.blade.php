@@ -9,6 +9,7 @@
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
     <link rel="stylesheet" href="{{ asset('css/vibrasi-kawan.css') }}">
+    <link rel="icon" type="image/png" href="{{ asset('assets/VIBRASI KAWAN LOGO.png') }}">
     @stack('styles')
 </head>
 <body class="vk-guest">
