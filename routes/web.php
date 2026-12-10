@@ -70,8 +70,8 @@ Route::middleware(['auth', 'role:psikolog'])->prefix('psikolog')->name('psikolog
     Route::resource('jadwal', JadwalPraktikController::class)->names('jadwal')->except(['show', 'create']);
     Route::get('booking/{booking}/selesai', [PenyelesaianSesiController::class, 'create'])->name('sesi.selesai.create');
     Route::post('booking/{booking}/selesai', [PenyelesaianSesiController::class, 'store'])->name('sesi.selesai.store');
-    Route::patch('booking/{booking}/terima', [KonfirmasiBookingController::class, 'terima'])->name('booking.terima');
-    Route::patch('booking/{booking}/tolak', [KonfirmasiBookingController::class, 'tolak'])->name('booking.tolak');
+    Route::post('booking/{booking}/terima', [KonfirmasiBookingController::class, 'terima'])->name('booking.terima');
+    Route::post('booking/{booking}/tolak', [KonfirmasiBookingController::class, 'tolak'])->name('booking.tolak');
     Route::get('pembayaran', [PsikologPembayaranController::class, 'index'])->name('pembayaran.index');
     Route::get('pembayaran/{pembayaran}', [PsikologPembayaranController::class, 'show'])->name('pembayaran.show');
     Route::patch('pembayaran/{pembayaran}/verifikasi', [PsikologPembayaranController::class, 'verifikasi'])->name('pembayaran.verifikasi');
