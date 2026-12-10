@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/LOGO.png" width="250" alt="Logo Vibrasi Kawan">
+  <img src="public/assets/VIBRASI KAWAN LOGO.png" width="250" alt="Logo Vibrasi Kawan">
   <br>
   <h1 align="center"><font color="#D8656F">VIBRASI KAWAN</font></h1>
 </p>
@@ -35,7 +35,9 @@ Laravel, PHP 8.x, PostgreSQL, Blade, Bootstrap 5 (AdminLTE), Bootstrap Icons, Co
 
 ## ERD
 
-![ERD Vibrasi Kawan](public/assets/ERD.png)
+[ERD Vibrasi Kawan]<br>
+<img src="public/assets/ERD.png" width="250" alt="Gambar ERD">
+
 
 ## Role dan Hak Akses
 
